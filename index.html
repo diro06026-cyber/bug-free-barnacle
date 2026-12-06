@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rx-hotel — لوحة إدارة الفندق</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; color: #1e293b; }
+    header { display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #fff; padding: 16px 24px; border-radius: 12px; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); border-right: 5px solid #10b981; }
+    .occupied { border-right-color: #ef4444; }
+    .cleaning { border-right-color: #f59e0b; }
+    .maintenance { border-right-color: #64748b; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; background: #e2e8f0; margin-top: 8px; }
+    .panel { background: #fff; padding: 16px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    input, select, button { padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; margin: 4px; font-size: 14px; }
+    button { background: #10b981; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+    button:hover { background: #059669; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h2 style="margin:0;">Rx-hotel</h2>
+      <small>نظام إدارة الغرف والحجوزات</small>
+    </div>
+    <span id="db-status">جاري الاتصال...</span>
+  </header>
+
+  <div class="panel">
+    <h3 style="margin-top:0;">إضافة غرفة جديدة</h3>
+    <input id="room_number" placeholder="رقم الغرفة (مثال: 103)" />
+    <select id="room_type">
+      <option value="single">فردية (single)</option>
+      <option value="double">مزدوجة (double)</option>
+      <option value="suite">جناح (suite)</option>
+      <option value="family">عائلية (family)</option>
+    </select>
+    <input id="price_per_night" type="number" placeholder="سعر الليلة" />
+    <button onclick="addRoom()">حفظ الغرفة</button>
+  </div>
+
+  <h3>حالة الغرف</h3>
+  <div id="rooms-list" class="grid"></div>
+
+  <script>
+    const SUPABASE_URL = "https://woqwqwukjkqvzxmznqzr.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_AmGUDK60CNGTFUk4UNedIQ_PESj-Mvu";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function loadRooms() {
+      const { data, error } = await db.from("rooms").select("*").order("room_number");
+      const container = document.getElementById("rooms-list");
+      const statusEl = document.getElementById("db-status");
+
+      if (error) {
+        statusEl.textContent = "تحقق من مفاتيح الاتصال أو RLS";
+        container.innerHTML = `<p>تعذر جلب الغرف: ${error.message}</p>`;
+        return;
+      }
+
+      statusEl.textContent = "متصل بقاعدة البيانات";
+      container.innerHTML = data.map(r => `
+        <div class="card ${r.status}">
+          <strong>غرفة ${r.room_number}</strong>
+          <div>النوع: ${r.room_type}</div>
+          <div>السعر: ${r.price_per_night} / ليلة</div>
+          <span class="badge">${r.status}</span>
+        </div>
+      `).join("");
+    }
+
+    async function addRoom() {
+      const room_number = document.getElementById("room_number").value.trim();
+      const room_type = document.getElementById("room_type").value;
+      const price_per_night = Number(document.getElementById("price_per_night").value);
+      if (!room_number || !price_per_night) return alert("أدخل رقم الغرفة والسعر");
+
+      const { error } = await db.from("rooms").insert([{ room_number, room_type, price_per_night }]);
+      if (error) return alert("خطأ أثناء الإضافة: " + error.message);
+
+      document.getElementById("room_number").value = "";
+      document.getElementById("price_per_night").value = "";
+      loadRooms();
+    }
+
+    loadRooms();
+  </script>
+</body>
+</html>
