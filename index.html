@@ -13,7 +13,6 @@
       --primary: #0f172a;
       --primary-light: #1e293b;
       --accent: #d97706;
-      --accent-soft: #fef3c7;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
@@ -27,11 +26,10 @@
     * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
 
-    /* الشريط العلوي */
     .topbar {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #fff;
-      padding: 18px 20px;
+      padding: 16px 20px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
       position: sticky;
       top: 0;
@@ -52,11 +50,11 @@
       background: linear-gradient(135deg, #f59e0b, #d97706);
       display: flex; align-items: center; justify-content: center;
       font-weight: 800; font-size: 18px; color: #fff;
-      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.4);
     }
-    .brand h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: 0.3px; }
+    .brand h1 { margin: 0; font-size: 20px; font-weight: 800; }
     .brand small { color: #cbd5e1; font-size: 12px; display: block; }
 
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .conn-pill {
       background: rgba(255,255,255,0.1);
       border: 1px solid rgba(255,255,255,0.15);
@@ -68,9 +66,17 @@
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 18px 16px; }
+    .login-wrap {
+      max-width: 420px;
+      margin: 48px auto;
+      background: var(--card);
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
 
-    /* بطاقات الإحصائيات */
+    .container { max-width: 1100px; margin: 0 auto; padding: 18px 16px; }
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -82,7 +88,6 @@
       padding: 16px;
       border-radius: 16px;
       border: 1px solid var(--border);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
       position: relative;
       overflow: hidden;
     }
@@ -96,7 +101,6 @@
     .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
     .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; display: block; }
 
-    /* التبويبات */
     .tabs {
       display: flex; gap: 8px; margin-bottom: 18px;
       background: #e2e8f0; padding: 5px; border-radius: 14px;
@@ -104,35 +108,24 @@
     .tab-btn {
       flex: 1; border: none; background: transparent; padding: 10px 12px;
       border-radius: 10px; font-weight: 700; font-size: 14px; color: #475569;
-      cursor: pointer; transition: 0.2s;
+      cursor: pointer;
     }
-    .tab-btn.active {
-      background: #fff; color: var(--primary);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
+    .tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
 
-    /* البطاقات والنماذج */
     .panel {
       background: var(--card);
       padding: 18px;
       border-radius: 16px;
       border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       margin-bottom: 20px;
     }
-    .panel-title {
-      margin: 0 0 14px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--primary);
-      display: flex; align-items: center; gap: 8px;
-    }
+    .panel-title { margin: 0 0 14px; font-size: 16px; font-weight: 800; color: var(--primary); }
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 10px;
     }
-    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
     .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
     input, select {
       width: 100%;
@@ -143,34 +136,24 @@
       background: #f8fafc;
       color: var(--text);
       outline: none;
-      transition: 0.2s;
     }
-    input:focus, select:focus {
-      border-color: var(--accent);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
-    }
+    input:focus, select:focus { border-color: var(--accent); background: #fff; }
 
     .btn {
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-radius: 10px;
       border: none;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: 0.2s;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-primary { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; }
-    .btn-primary:hover { opacity: 0.92; }
     .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
-    .btn-gold:hover { opacity: 0.92; }
+    .btn-logout { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; font-size: 12px; }
     .btn-checkout { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; width: 100%; }
-    .btn-checkout:hover { background: #fde68a; }
     .btn-del { background: #fee2e2; color: #b91c1c; padding: 8px 12px; }
-    .btn-del:hover { background: #fecaca; }
 
-    /* شبكة الغرف والحجوزات */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -182,7 +165,6 @@
       padding: 16px;
       border: 1px solid var(--border);
       border-top: 5px solid var(--green);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       display: flex; flex-direction: column; gap: 10px;
     }
     .card.occupied { border-top-color: var(--red); }
@@ -202,10 +184,11 @@
     .meta { font-size: 13px; color: #475569; display: flex; flex-direction: column; gap: 4px; }
     .price-tag { font-size: 15px; font-weight: 800; color: var(--primary); }
     .actions { display: flex; gap: 8px; margin-top: 4px; }
-    .actions select { flex: 1; padding: 8px; font-size: 13px; background: #f8fafc; }
+    .actions select { flex: 1; padding: 8px; font-size: 13px; }
 
     .hidden { display: none; }
     .empty-msg { color: var(--muted); font-size: 14px; text-align: center; padding: 20px; background: #fff; border-radius: 12px; border: 1px dashed var(--border); }
+    .err-text { color: var(--red); font-size: 13px; font-weight: 700; margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -216,18 +199,37 @@
         <div class="brand-logo">Rx</div>
         <div>
           <h1>Rx-hotel</h1>
-          <small>نظام إدارة الفنادق والحجوزات الاحترافي</small>
+          <small id="hotel-subtitle">نظام إدارة الفنادق والحجوزات الاحترافي</small>
         </div>
       </div>
-      <div class="conn-pill">
-        <span class="dot" id="status-dot"></span>
-        <span id="status">جاري الاتصال...</span>
+      <div class="top-actions">
+        <div class="conn-pill">
+          <span class="dot" id="status-dot"></span>
+          <span id="status">بانتظار تسجيل الدخول</span>
+        </div>
+        <button class="btn btn-logout hidden" id="btn-logout" onclick="signOutUser()">خروج</button>
       </div>
     </div>
   </header>
 
-  <div class="container">
-    <!-- الإحصائيات -->
+  <!-- شاشة تسجيل الدخول -->
+  <div id="auth-screen" class="login-wrap">
+    <h3 class="panel-title" style="margin-bottom:6px;">تسجيل دخول الموظفين</h3>
+    <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">أدخل البريد الإلكتروني وكلمة المرور المخصصة لفندقك.</p>
+    <div class="field">
+      <label>البريد الإلكتروني</label>
+      <input id="login_email" type="email" placeholder="reception@hotel.com" />
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input id="login_password" type="password" placeholder="••••••••" />
+    </div>
+    <button class="btn btn-gold" style="width:100%; margin-top:6px;" onclick="signInUser()">دخول إلى النظام</button>
+    <div id="auth-error" class="err-text"></div>
+  </div>
+
+  <!-- لوحة التحكم -->
+  <div id="app-screen" class="container hidden">
     <div class="stats">
       <div class="stat-box">
         <span class="stat-label">إجمالي الغرف</span>
@@ -247,106 +249,12 @@
       </div>
     </div>
 
-    <!-- التبويبات -->
     <div class="tabs">
       <button class="tab-btn active" id="tab-reception" onclick="switchTab('reception')">الاستقبال والحجوزات</button>
       <button class="tab-btn" id="tab-rooms" onclick="switchTab('rooms')">إدارة الغرف</button>
     </div>
 
-    <!-- قسم الاستقبال والحجوزات -->
     <div id="view-reception">
       <div class="panel">
         <h3 class="panel-title">تسجيل دخول نزيل جديد (Check-in)</h3>
         <div class="form-grid">
-          <div class="field">
-            <label>الغرفة المتاحة</label>
-            <select id="booking_room_id" onchange="autoFillPrice()">
-              <option value="">اختر الغرفة...</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>اسم النزيل الكامل</label>
-            <input id="guest_name" type="text" placeholder="مثال: أحمد محمد" />
-          </div>
-          <div class="field">
-            <label>رقم الهاتف</label>
-            <input id="guest_phone" type="tel" placeholder="07XX XXX XXXX" />
-          </div>
-          <div class="field">
-            <label>تاريخ المغادرة المتوقع</label>
-            <input id="check_out" type="date" />
-          </div>
-          <div class="field">
-            <label>المبلغ الإجمالي</label>
-            <input id="total_amount" type="number" placeholder="0" />
-          </div>
-          <div class="field">
-            <label>المبلغ المدفوع</label>
-            <input id="paid_amount" type="number" placeholder="0" />
-          </div>
-        </div>
-        <div style="margin-top:14px;">
-          <button class="btn btn-gold" style="width:100%;" onclick="createBooking()">تأكيد تسجيل الدخول</button>
-        </div>
-      </div>
-
-      <h3 class="panel-title">النزلاء الحاليون (الحجوزات النشطة)</h3>
-      <div id="bookings-list" class="grid"></div>
-    </div>
-
-    <!-- قسم إدارة الغرف -->
-    <div id="view-rooms" class="hidden">
-      <div class="panel">
-        <h3 class="panel-title">إضافة غرفة جديدة</h3>
-        <div class="form-grid">
-          <div class="field">
-            <label>رقم الغرفة</label>
-            <input id="room_number" type="text" placeholder="مثال: 104" />
-          </div>
-          <div class="field">
-            <label>نوع الغرفة</label>
-            <input id="room_type" type="text" placeholder="مثال: مزدوجة / جناح" />
-          </div>
-          <div class="field">
-            <label>السعر لليلة</label>
-            <input id="price" type="number" placeholder="50000" />
-          </div>
-          <div class="field">
-            <label>الحالة الابتدائية</label>
-            <select id="status_select">
-              <option value="available">متاحة</option>
-              <option value="occupied">مشغولة</option>
-              <option value="cleaning">تنظيف</option>
-              <option value="maintenance">صيانة</option>
-            </select>
-          </div>
-        </div>
-        <div style="margin-top:14px;">
-          <button class="btn btn-primary" style="width:100%;" onclick="addRoom()">حفظ الغرفة</button>
-        </div>
-      </div>
-
-      <h3 class="panel-title">حالة جميع الغرف</h3>
-      <div id="rooms-list" class="grid"></div>
-    </div>
-  </div>
-
-  <script>
-    const SUPABASE_URL = "https://fblyumxspmiokzkximpd.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable__2EyabpJL2hEuj3qLmKSOw_uMLyIioa";
-    const HOTEL_ID = "7a3cf41f-8934-435a-92e4-c130fc156d6c";
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const STATUS_LABELS = {
-      available: "متاحة",
-      occupied: "مشغولة",
-      cleaning: "تنظيف",
-      maintenance: "صيانة"
-    };
-
-    let allRooms = [];
-
-    function switchTab(tab) {
-      document.getElementById("view-reception").classList.toggle("hidden", tab !== "reception");
-      document.getElementById("view-rooms").classList.toggle("hidden", tab !== "rooms");
-      document.getElementBy
