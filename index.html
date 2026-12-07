@@ -98,15 +98,16 @@
     .stat-box.green::after { background: var(--green); }
     .stat-box.red::after { background: var(--red); }
     .stat-box.gold::after { background: var(--accent); }
+    .stat-box.blue::after { background: var(--blue); }
     .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; display: block; }
+    .stat-val { font-size: 22px; font-weight: 800; margin-top: 4px; display: block; }
 
     .tabs {
-      display: flex; gap: 8px; margin-bottom: 18px;
+      display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;
       background: #e2e8f0; padding: 5px; border-radius: 14px;
     }
     .tab-btn {
-      flex: 1; border: none; background: transparent; padding: 10px 12px;
+      flex: 1; min-width: 110px; border: none; background: transparent; padding: 10px 12px;
       border-radius: 10px; font-weight: 700; font-size: 14px; color: #475569;
       cursor: pointer;
     }
@@ -171,10 +172,11 @@
     .card.cleaning { border-top-color: var(--accent); }
     .card.maintenance { border-top-color: var(--muted); }
     .card.booking-card { border-top-color: var(--blue); }
+    .card.expense-card { border-top-color: var(--red); }
 
-    .card-top { display: flex; justify-content: space-between; align-items: center; }
-    .room-num { font-size: 18px; font-weight: 800; color: var(--primary); }
-    .badge { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .room-num { font-size: 17px; font-weight: 800; color: var(--primary); }
+    .badge { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
     .badge.available { background: #d1fae5; color: #065f46; }
     .badge.occupied { background: #fee2e2; color: #991b1b; }
     .badge.cleaning { background: #fef3c7; color: #92400e; }
@@ -185,6 +187,11 @@
     .price-tag { font-size: 15px; font-weight: 800; color: var(--primary); }
     .actions { display: flex; gap: 8px; margin-top: 4px; }
     .actions select { flex: 1; padding: 8px; font-size: 13px; }
+
+    .table-wrap { overflow-x: auto; background: var(--card); border-radius: 16px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: #f8fafc; color: var(--primary); font-weight: 800; }
 
     .hidden { display: none; }
     .empty-msg { color: var(--muted); font-size: 14px; text-align: center; padding: 20px; background: #fff; border-radius: 12px; border: 1px dashed var(--border); }
@@ -252,9 +259,521 @@
     <div class="tabs">
       <button class="tab-btn active" id="tab-reception" onclick="switchTab('reception')">الاستقبال والحجوزات</button>
       <button class="tab-btn" id="tab-rooms" onclick="switchTab('rooms')">إدارة الغرف</button>
+      <button class="tab-btn" id="tab-accounts" onclick="switchTab('accounts')">الحسابات</button>
     </div>
 
+    <!-- الاستقبال والحجوزات -->
     <div id="view-reception">
       <div class="panel">
         <h3 class="panel-title">تسجيل دخول نزيل جديد (Check-in)</h3>
         <div class="form-grid">
+          <div class="field">
+            <label>الغرفة المتاحة</label>
+            <select id="booking_room_id" onchange="autoFillPrice()">
+              <option value="">اختر الغرفة...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>اسم النزيل الكامل</label>
+            <input id="guest_name" type="text" placeholder="مثال: أحمد محمد" />
+          </div>
+          <div class="field">
+            <label>رقم الهاتف</label>
+            <input id="guest_phone" type="tel" placeholder="07XX XXX XXXX" />
+          </div>
+          <div class="field">
+            <label>تاريخ المغادرة المتوقع</label>
+            <input id="check_out" type="date" />
+          </div>
+          <div class="field">
+            <label>المبلغ الإجمالي</label>
+            <input id="total_amount" type="number" placeholder="0" />
+          </div>
+          <div class="field">
+            <label>المبلغ المدفوع</label>
+            <input id="paid_amount" type="number" placeholder="0" />
+          </div>
+        </div>
+        <button class="btn btn-gold" style="width:100%; margin-top:6px;" onclick="createBooking()">تأكيد تسجيل الدخول</button>
+      </div>
+
+      <h3 class="panel-title">النزلاء الحاليون (الحجوزات النشطة)</h3>
+      <div id="bookings-list" class="grid"></div>
+    </div>
+
+    <!-- إدارة الغرف -->
+    <div id="view-rooms" class="hidden">
+      <div class="panel">
+        <h3 class="panel-title">إضافة غرفة جديدة</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label>رقم الغرفة</label>
+            <input id="room_number" type="text" placeholder="مثال: 104" />
+          </div>
+          <div class="field">
+            <label>نوع الغرفة</label>
+            <input id="room_type" type="text" placeholder="مثال: مزدوجة / جناح" />
+          </div>
+          <div class="field">
+            <label>السعر لليلة</label>
+            <input id="price" type="number" placeholder="50000" />
+          </div>
+          <div class="field">
+            <label>الحالة الابتدائية</label>
+            <select id="status_select">
+              <option value="available">متاحة</option>
+              <option value="occupied">مشغولة</option>
+              <option value="cleaning">تنظيف</option>
+              <option value="maintenance">صيانة</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="addRoom()">حفظ الغرفة</button>
+      </div>
+
+      <h3 class="panel-title">حالة جميع الغرف</h3>
+      <div id="rooms-list" class="grid"></div>
+    </div>
+
+    <!-- الحسابات -->
+    <div id="view-accounts" class="hidden">
+      <div class="stats">
+        <div class="stat-box gold">
+          <span class="stat-label">إجمالي الإيرادات</span>
+          <span class="stat-val" style="color:var(--accent);" id="acc-revenue">0</span>
+        </div>
+        <div class="stat-box red">
+          <span class="stat-label">إجمالي المصروفات</span>
+          <span class="stat-val" style="color:var(--red);" id="acc-expenses">0</span>
+        </div>
+        <div class="stat-box green">
+          <span class="stat-label">صافي الربح</span>
+          <span class="stat-val" style="color:var(--green);" id="acc-net">0</span>
+        </div>
+        <div class="stat-box blue">
+          <span class="stat-label">متبقي بذمة النزلاء</span>
+          <span class="stat-val" style="color:var(--blue);" id="acc-due">0</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title">تسجيل مصروف جديد</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label>البيان / الوصف</label>
+            <input id="exp_title" type="text" placeholder="مثال: شراء مواد تنظيف" />
+          </div>
+          <div class="field">
+            <label>التصنيف</label>
+            <select id="exp_category">
+              <option value="تشغيل">تشغيل</option>
+              <option value="صيانة">صيانة</option>
+              <option value="تنظيف">تنظيف</option>
+              <option value="رواتب">رواتب</option>
+              <option value="عام">عام</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>المبلغ</label>
+            <input id="exp_amount" type="number" placeholder="0" />
+          </div>
+          <div class="field">
+            <label>التاريخ</label>
+            <input id="exp_date" type="date" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="addExpense()">حفظ المصروف</button>
+      </div>
+
+      <h3 class="panel-title">سجل المصروفات</h3>
+      <div id="expenses-list" class="grid" style="margin-bottom:20px;"></div>
+
+      <h3 class="panel-title">كشف الحجوزات والمدفوعات</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>النزيل</th>
+              <th>الغرفة</th>
+              <th>الحالة</th>
+              <th>الإجمالي</th>
+              <th>المدفوع</th>
+              <th>المتبقي</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://fblyumxspmiokzkximpd.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable__2EyabpJL2hEuj3qLmKSOw_uMLyIioa";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const STATUS_LABELS = {
+      available: "متاحة",
+      occupied: "مشغولة",
+      cleaning: "تنظيف",
+      maintenance: "صيانة"
+    };
+
+    let activeHotelId = null;
+    let allRooms = [];
+    let allBookings = [];
+    let allExpenses = [];
+
+    document.getElementById("exp_date").value = new Date().toISOString().slice(0, 10);
+
+    async function signInUser() {
+      const email = document.getElementById("login_email").value.trim();
+      const password = document.getElementById("login_password").value;
+      const errEl = document.getElementById("auth-error");
+      errEl.textContent = "";
+
+      if (!email || !password) {
+        errEl.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور.";
+        return;
+      }
+
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      if (error) {
+        errEl.textContent = "بيانات الدخول غير صحيحة: " + error.message;
+        return;
+      }
+      initSession();
+    }
+
+    async function signOutUser() {
+      await db.auth.signOut();
+      activeHotelId = null;
+      document.getElementById("app-screen").classList.add("hidden");
+      document.getElementById("btn-logout").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
+      document.getElementById("status").textContent = "تم تسجيل الخروج";
+    }
+
+    async function initSession() {
+      const { data: { user } } = await db.auth.getUser();
+      const authScreen = document.getElementById("auth-screen");
+      const appScreen = document.getElementById("app-screen");
+      const logoutBtn = document.getElementById("btn-logout");
+
+      if (!user) {
+        authScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        document.getElementById("status").textContent = "بانتظار تسجيل الدخول";
+        return;
+      }
+
+      const { data: member, error: memErr } = await db
+        .from("hotel_members")
+        .select("hotel_id, role")
+        .eq("user_id", user.id)
+        .limit(1)
+        .single();
+
+      if (memErr || !member) {
+        await db.auth.signOut();
+        document.getElementById("auth-error").textContent = "هذا الحساب غير مرتبط بأي فندق في النظام.";
+        authScreen.classList.remove("hidden");
+        appScreen.classList.add("hidden");
+        return;
+      }
+
+      activeHotelId = member.hotel_id;
+      authScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+      document.getElementById("hotel-subtitle").textContent = user.email + " (" + member.role + ")";
+      loadDashboard();
+    }
+
+    function switchTab(tab) {
+      document.getElementById("view-reception").classList.toggle("hidden", tab !== "reception");
+      document.getElementById("view-rooms").classList.toggle("hidden", tab !== "rooms");
+      document.getElementById("view-accounts").classList.toggle("hidden", tab !== "accounts");
+
+      document.getElementById("tab-reception").classList.toggle("active", tab === "reception");
+      document.getElementById("tab-rooms").classList.toggle("active", tab === "rooms");
+      document.getElementById("tab-accounts").classList.toggle("active", tab === "accounts");
+    }
+
+    function autoFillPrice() {
+      const roomId = document.getElementById("booking_room_id").value;
+      const room = allRooms.find(r => r.id === roomId);
+      if (room) {
+        document.getElementById("total_amount").value = room.price_per_night || 0;
+        document.getElementById("paid_amount").value = room.price_per_night || 0;
+      }
+    }
+
+    async function loadDashboard() {
+      if (!activeHotelId) return;
+      const statusEl = document.getElementById("status");
+      const dotEl = document.getElementById("status-dot");
+
+      const [roomsRes, bookingsRes, expensesRes] = await Promise.all([
+        db.from("rooms").select("*").eq("hotel_id", activeHotelId).order("room_number", { ascending: true }),
+        db.from("bookings").select("*").eq("hotel_id", activeHotelId).order("created_at", { ascending: false }),
+        db.from("expenses").select("*").eq("hotel_id", activeHotelId).order("expense_date", { ascending: false })
+      ]);
+
+      if (roomsRes.error || bookingsRes.error || expensesRes.error) {
+        dotEl.style.background = "#ef4444";
+        const msg = roomsRes.error?.message || bookingsRes.error?.message || expensesRes.error?.message;
+        statusEl.textContent = "خطأ: " + msg;
+        return;
+      }
+
+      dotEl.style.background = "#10b981";
+      statusEl.textContent = "متصل بأمان";
+
+      allRooms = roomsRes.data || [];
+      allBookings = bookingsRes.data || [];
+      allExpenses = expensesRes.data || [];
+
+      const activeBookings = allBookings.filter(b => b.booking_status === "checked_in");
+      const totalRevenue = allBookings.reduce((sum, b) => sum + Number(b.paid_amount || 0), 0);
+      const totalExpenses = allExpenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+      const netProfit = totalRevenue - totalExpenses;
+      const totalDue = allBookings.reduce((sum, b) => {
+        const rem = Number(b.total_amount || 0) - Number(b.paid_amount || 0);
+        return sum + (rem > 0 ? rem : 0);
+      }, 0);
+
+      document.getElementById("stat-total").textContent = allRooms.length;
+      document.getElementById("stat-available").textContent = allRooms.filter(r => r.status === "available").length;
+      document.getElementById("stat-occupied").textContent = allRooms.filter(r => r.status === "occupied").length;
+      document.getElementById("stat-revenue").textContent = totalRevenue.toLocaleString();
+
+      document.getElementById("acc-revenue").textContent = totalRevenue.toLocaleString();
+      document.getElementById("acc-expenses").textContent = totalExpenses.toLocaleString();
+      document.getElementById("acc-net").textContent = netProfit.toLocaleString();
+      document.getElementById("acc-due").textContent = totalDue.toLocaleString();
+
+      renderAvailableRoomOptions();
+      renderBookings(activeBookings);
+      renderRooms(allRooms);
+      renderExpenses(allExpenses);
+      renderLedger(allBookings);
+    }
+
+    function renderAvailableRoomOptions() {
+      const select = document.getElementById("booking_room_id");
+      const available = allRooms.filter(r => r.status === "available");
+      select.innerHTML = '<option value="">اختر الغرفة المتاحة...</option>' +
+        available.map(r => `<option value="${r.id}">غرفة ${r.room_number} — ${r.room_type || "قياسية"} (${Number(r.price_per_night).toLocaleString()})</option>`).join("");
+    }
+
+    function renderBookings(activeBookings) {
+      const container = document.getElementById("bookings-list");
+      if (activeBookings.length === 0) {
+        container.innerHTML = '<div class="empty-msg">لا يوجد نزلاء مسجلون حالياً.</div>';
+        return;
+      }
+
+      container.innerHTML = activeBookings.map(b => {
+        const room = allRooms.find(r => r.id === b.room_id);
+        const remaining = Number(b.total_amount || 0) - Number(b.paid_amount || 0);
+        return `
+          <div class="card booking-card">
+            <div class="card-top">
+              <span class="room-num">${b.guest_name}</span>
+              <span class="badge blue">غرفة ${room ? room.room_number : "-"}</span>
+            </div>
+            <div class="meta">
+              <div>الهاتف: <strong>${b.guest_phone || "-"}</strong></div>
+              <div>الدخول: ${b.check_in} ${b.check_out ? " | المغادرة: " + b.check_out : ""}</div>
+              <div>الإجمالي: ${Number(b.total_amount).toLocaleString()} | المدفوع: ${Number(b.paid_amount).toLocaleString()}</div>
+              <div style="color:${remaining > 0 ? "var(--red)" : "var(--green)"}; font-weight:700;">
+                المتبقي: ${remaining.toLocaleString()}
+              </div>
+            </div>
+            <button class="btn btn-checkout" onclick="checkOutGuest('${b.id}', '${b.room_id}', '${b.guest_name}')">تسجيل مغادرة (Check-out)</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderRooms(rooms) {
+      const container = document.getElementById("rooms-list");
+      if (rooms.length === 0) {
+        container.innerHTML = '<div class="empty-msg">لا توجد غرف مضافة بعد.</div>';
+        return;
+      }
+
+      container.innerHTML = rooms.map(r => `
+        <div class="card ${r.status || "available"}">
+          <div class="card-top">
+            <span class="room-num">غرفة ${r.room_number}</span>
+            <span class="badge ${r.status || "available"}">${STATUS_LABELS[r.status] || r.status}</span>
+          </div>
+          <div class="meta">
+            <div>النوع: <strong>${r.room_type || "-"}</strong></div>
+            <div class="price-tag">${Number(r.price_per_night).toLocaleString()} <small style="font-weight:400;color:var(--muted);">/ ليلة</small></div>
+          </div>
+          <div class="actions">
+            <select onchange="updateRoomStatus('${r.id}', this.value)">
+              <option value="available" ${r.status === "available" ? "selected" : ""}>متاحة</option>
+              <option value="occupied" ${r.status === "occupied" ? "selected" : ""}>مشغولة</option>
+              <option value="cleaning" ${r.status === "cleaning" ? "selected" : ""}>تنظيف</option>
+              <option value="maintenance" ${r.status === "maintenance" ? "selected" : ""}>صيانة</option>
+            </select>
+            <button class="btn btn-del" onclick="deleteRoom('${r.id}', '${r.room_number}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderExpenses(expenses) {
+      const container = document.getElementById("expenses-list");
+      if (expenses.length === 0) {
+        container.innerHTML = '<div class="empty-msg">لا توجد مصروفات مسجلة بعد.</div>';
+        return;
+      }
+
+      container.innerHTML = expenses.map(e => `
+        <div class="card expense-card">
+          <div class="card-top">
+            <span class="room-num">${e.title}</span>
+            <span class="badge maintenance">${e.category || "عام"}</span>
+          </div>
+          <div class="meta">
+            <div>التاريخ: <strong>${e.expense_date || "-"}</strong></div>
+            <div class="price-tag" style="color:var(--red);">${Number(e.amount).toLocaleString()}</div>
+          </div>
+          <button class="btn btn-del" onclick="deleteExpense('${e.id}', '${e.title}')">حذف المصروف</button>
+        </div>
+      `).join("");
+    }
+
+    function renderLedger(bookings) {
+      const tbody = document.getElementById("ledger-body");
+      if (bookings.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد حجوزات مسجلة.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = bookings.map(b => {
+        const room = allRooms.find(r => r.id === b.room_id);
+        const total = Number(b.total_amount || 0);
+        const paid = Number(b.paid_amount || 0);
+        const rem = total - paid;
+        const statusText = b.booking_status === "checked_in" ? "مقيم" : "مغادر";
+        return `
+          <tr>
+            <td><strong>${b.guest_name || "-"}</strong></td>
+            <td>${room ? "غرفة " + room.room_number : "-"}</td>
+            <td>${statusText}</td>
+            <td>${total.toLocaleString()}</td>
+            <td style="color:var(--green);font-weight:700;">${paid.toLocaleString()}</td>
+            <td style="color:${rem > 0 ? "var(--red)" : "var(--muted)"};font-weight:700;">${rem.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function createBooking() {
+      const room_id = document.getElementById("booking_room_id").value;
+      const guest_name = document.getElementById("guest_name").value.trim();
+      const guest_phone = document.getElementById("guest_phone").value.trim();
+      const check_out = document.getElementById("check_out").value || null;
+      const total_amount = Number(document.getElementById("total_amount").value || 0);
+      const paid_amount = Number(document.getElementById("paid_amount").value || 0);
+
+      if (!room_id || !guest_name) return alert("يرجى اختيار غرفة متاحة وإدخال اسم النزيل.");
+
+      const { error: bookErr } = await db.from("bookings").insert([{
+        hotel_id: activeHotelId,
+        room_id,
+        guest_name,
+        guest_phone,
+        check_out,
+        total_amount,
+        paid_amount,
+        booking_status: "checked_in"
+      }]);
+
+      if (bookErr) return alert("خطأ أثناء تسجيل الحجز: " + bookErr.message);
+
+      await db.from("rooms").update({ status: "occupied" }).eq("id", room_id);
+      document.getElementById("guest_name").value = "";
+      document.getElementById("guest_phone").value = "";
+      document.getElementById("check_out").value = "";
+      document.getElementById("total_amount").value = "";
+      document.getElementById("paid_amount").value = "";
+      loadDashboard();
+    }
+
+    async function checkOutGuest(bookingId, roomId, guestName) {
+      if (!confirm("تأكيد مغادرة النزيل (" + guestName + ") وتحويل الغرفة إلى التنظيف؟")) return;
+      const { error } = await db.from("bookings").update({ booking_status: "checked_out" }).eq("id", bookingId);
+      if (error) return alert("تعذر تسجيل المغادرة: " + error.message);
+      await db.from("rooms").update({ status: "cleaning" }).eq("id", roomId);
+      loadDashboard();
+    }
+
+    async function addRoom() {
+      const room_number = document.getElementById("room_number").value.trim();
+      const room_type = document.getElementById("room_type").value.trim() || "قياسية";
+      const price_per_night = Number(document.getElementById("price").value);
+      const status = document.getElementById("status_select").value;
+
+      if (!room_number || !price_per_night) return alert("يرجى إدخال رقم الغرفة والسعر بشكل صحيح.");
+
+      const { error } = await db.from("rooms").insert([
+        { hotel_id: activeHotelId, room_number, room_type, price_per_night, status }
+      ]);
+
+      if (error) return alert("خطأ أثناء الإضافة: " + error.message);
+      document.getElementById("room_number").value = "";
+      document.getElementById("room_type").value = "";
+      document.getElementById("price").value = "";
+      loadDashboard();
+    }
+
+    async function updateRoomStatus(roomId, newStatus) {
+      const { error } = await db.from("rooms").update({ status: newStatus }).eq("id", roomId);
+      if (error) return alert("تعذر تحديث الحالة: " + error.message);
+      loadDashboard();
+    }
+
+    async function deleteRoom(roomId, roomNumber) {
+      if (!confirm("هل تريد حذف غرفة " + roomNumber + " نهائياً؟")) return;
+      const { error } = await db.from("rooms").delete().eq("id", roomId);
+      if (error) return alert("تعذر حذف الغرفة: " + error.message);
+      loadDashboard();
+    }
+
+    async function addExpense() {
+      const title = document.getElementById("exp_title").value.trim();
+      const category = document.getElementById("exp_category").value;
+      const amount = Number(document.getElementById("exp_amount").value);
+      const expense_date = document.getElementById("exp_date").value || new Date().toISOString().slice(0, 10);
+
+      if (!title || !amount) return alert("يرجى إدخال بيان المصروف والمبلغ بشكل صحيح.");
+
+      const { error } = await db.from("expenses").insert([
+        { hotel_id: activeHotelId, title, category, amount, expense_date }
+      ]);
+
+      if (error) return alert("خطأ أثناء إضافة المصروف: " + error.message);
+      document.getElementById("exp_title").value = "";
+      document.getElementById("exp_amount").value = "";
+      loadDashboard();
+    }
+
+    async function deleteExpense(expenseId, title) {
+      if (!confirm("هل تريد حذف المصروف (" + title + ")؟")) return;
+      const { error } = await db.from("expenses").delete().eq("id", expenseId);
+      if (error) return alert("تعذر حذف المصروف: " + error.message);
+      loadDashboard();
+    }
+
+    initSession();
+  </script>
+</body>
+</html>
