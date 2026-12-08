@@ -266,7 +266,7 @@
     th, td { padding: 11px 13px; text-align: start; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { background: #f8fafc; color: var(--primary); font-weight: 800; }
 
-    .hidden { display: none; }
+    .hidden { display: none !important; }
     .empty-msg { color: var(--muted); font-size: 13px; text-align: center; padding: 18px; background: #fff; border-radius: 12px; border: 1px dashed var(--border); }
     .err-text { color: var(--red); font-size: 13px; font-weight: 700; margin-top: 8px; }
     .ok-text { color: var(--green); font-size: 13px; font-weight: 700; margin-top: 8px; }
@@ -364,7 +364,7 @@
         <span class="stat-label" data-i18n="statOccupied">غرف مشغولة</span>
         <span class="stat-val" style="color:var(--red);" id="stat-occupied">0</span>
       </div>
-      <div class="stat-box gold">
+      <div class="stat-box gold" id="stat-revenue-box">
         <span class="stat-label" data-i18n="statRevenue">الإيرادات المحصلة</span>
         <span class="stat-val" style="color:var(--accent);" id="stat-revenue">0</span>
       </div>
@@ -593,7 +593,7 @@
 
     <!-- 6. إدارة الغرف -->
     <div id="view-rooms" class="hidden">
-      <div class="panel">
+      <div class="panel" id="add-room-panel">
         <h3 class="panel-title" data-i18n="addRoomTitle">إضافة غرفة جديدة</h3>
         <div class="form-grid">
           <div class="field">
@@ -626,7 +626,7 @@
       <div id="rooms-list" class="grid"></div>
     </div>
 
-    <!-- 7. الحسابات -->
+    <!-- 7. الحسابات (للمالك فقط) -->
     <div id="view-accounts" class="hidden">
       <div class="stats">
         <div class="stat-box gold">
@@ -699,7 +699,7 @@
       </div>
     </div>
 
-    <!-- 8. تقارير الإدارة -->
+    <!-- 8. تقارير الإدارة (للمالك فقط) -->
     <div id="view-reports" class="hidden">
       <div class="stats">
         <div class="stat-box purple">
@@ -968,6 +968,7 @@
     let currentLang = localStorage.getItem("rx_lang") || "ar";
     let activeHotelId = null;
     let activeHotelName = "Rx-hotel";
+    let currentUserRole = "staff";
     let allRooms = [];
     let allBookings = [];
     let allExpenses = [];
@@ -978,6 +979,18 @@
 
     function t(key) {
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
+    }
+
+    function isOwner() {
+      return currentUserRole === "owner";
+    }
+
+    function applyRolePermissions() {
+      const owner = isOwner();
+      document.getElementById("tab-accounts").classList.toggle("hidden", !owner);
+      document.getElementById("tab-reports").classList.toggle("hidden", !owner);
+      document.getElementById("stat-revenue-box").classList.toggle("hidden", !owner);
+      document.getElementById("add-room-panel").classList.toggle("hidden", !owner);
     }
 
     function setLanguage(lang) {
@@ -1009,7 +1022,6 @@
 
     document.getElementById("exp_date").value = new Date().toISOString().slice(0, 10);
 
-    // دعم وضع طلبات النزيل عبر QR Code: ?qr=1&hotel=HOTEL_ID&room=101
     function checkQrGuestMode() {
       const params = new URLSearchParams(window.location.search);
       if (params.get("qr") === "1" && params.get("hotel")) {
@@ -1082,6 +1094,7 @@
     async function signOutUser() {
       await db.auth.signOut();
       activeHotelId = null;
+      currentUserRole = "staff";
       document.getElementById("app-screen").classList.add("hidden");
       document.getElementById("alerts-bar").classList.add("hidden");
       document.getElementById("btn-logout").classList.add("hidden");
@@ -1123,18 +1136,24 @@
       }
 
       activeHotelId = member.hotel_id;
+      currentUserRole = member.role || "staff";
       const { data: hotelRow } = await db.from("hotels").select("name").eq("id", activeHotelId).single();
       if (hotelRow && hotelRow.name) activeHotelName = hotelRow.name;
 
+      applyRolePermissions();
       authScreen.classList.add("hidden");
       appScreen.classList.remove("hidden");
       document.getElementById("alerts-bar").classList.remove("hidden");
       logoutBtn.classList.remove("hidden");
-      document.getElementById("hotel-subtitle").textContent = activeHotelName + " • " + user.email;
+      document.getElementById("hotel-subtitle").textContent = activeHotelName + " • " + user.email + " (" + currentUserRole + ")";
+      switchTab("reception");
       loadDashboard();
     }
 
     function switchTab(tab) {
+      if (!isOwner() && (tab === "accounts" || tab === "reports")) {
+        tab = "reception";
+      }
       ["reception", "departments", "shifts", "care", "history", "rooms", "accounts", "reports"].forEach(name => {
         document.getElementById("view-" + name).classList.toggle("hidden", tab !== name);
         document.getElementById("tab-" + name).classList.toggle("active", tab === name);
@@ -1163,10 +1182,14 @@
       const statusEl = document.getElementById("status");
       const dotEl = document.getElementById("status-dot");
 
+      const expensesPromise = isOwner()
+        ? db.from("expenses").select("*").eq("hotel_id", activeHotelId).order("expense_date", { ascending: false })
+        : Promise.resolve({ data: [], error: null });
+
       const [roomsRes, bookingsRes, expensesRes, tasksRes, shiftsRes, complaintsRes, lostRes] = await Promise.all([
         db.from("rooms").select("*").eq("hotel_id", activeHotelId).order("room_number", { ascending: true }),
         db.from("bookings").select("*").eq("hotel_id", activeHotelId).order("created_at", { ascending: false }),
-        db.from("expenses").select("*").eq("hotel_id", activeHotelId).order("expense_date", { ascending: false }),
+        expensesPromise,
         db.from("department_tasks").select("*").eq("hotel_id", activeHotelId).order("created_at", { ascending: false }),
         db.from("shift_handovers").select("*").eq("hotel_id", activeHotelId).order("created_at", { ascending: false }),
         db.from("complaints").select("*").eq("hotel_id", activeHotelId).order("created_at", { ascending: false }),
@@ -1196,37 +1219,39 @@
 
     function renderAllViews() {
       const occupiedCount = allRooms.filter(r => r.status === "occupied").length;
-      const totalRevenue = allBookings.reduce((sum, b) => sum + Number(b.paid_amount || 0), 0);
-      const totalExpenses = allExpenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
+      const totalRevenue = isOwner() ? allBookings.reduce((sum, b) => sum + Number(b.paid_amount || 0), 0) : 0;
+      const totalExpenses = isOwner() ? allExpenses.reduce((sum, e) => sum + Number(e.amount || 0), 0) : 0;
       const netProfit = totalRevenue - totalExpenses;
-      const totalDue = allBookings.reduce((sum, b) => {
+      const totalDue = isOwner() ? allBookings.reduce((sum, b) => {
         const rem = Number(b.total_amount || 0) - Number(b.paid_amount || 0);
         return sum + (rem > 0 ? rem : 0);
-      }, 0);
+      }, 0) : 0;
 
       document.getElementById("stat-total").textContent = allRooms.length;
       document.getElementById("stat-available").textContent = allRooms.filter(r => r.status === "available").length;
       document.getElementById("stat-occupied").textContent = occupiedCount;
-      document.getElementById("stat-revenue").textContent = totalRevenue.toLocaleString();
+      document.getElementById("stat-revenue").textContent = isOwner() ? totalRevenue.toLocaleString() : "—";
 
-      document.getElementById("acc-revenue").textContent = totalRevenue.toLocaleString();
-      document.getElementById("acc-expenses").textContent = totalExpenses.toLocaleString();
-      document.getElementById("acc-net").textContent = netProfit.toLocaleString();
-      document.getElementById("acc-due").textContent = totalDue.toLocaleString();
+      if (isOwner()) {
+        document.getElementById("acc-revenue").textContent = totalRevenue.toLocaleString();
+        document.getElementById("acc-expenses").textContent = totalExpenses.toLocaleString();
+        document.getElementById("acc-net").textContent = netProfit.toLocaleString();
+        document.getElementById("acc-due").textContent = totalDue.toLocaleString();
+        renderExpenses(allExpenses);
+        renderLedger(allBookings);
+        renderReports(occupiedCount, netProfit);
+      }
 
       renderAlerts();
       renderAvailableRoomOptions();
       renderBookings();
       renderHistory();
       renderRooms();
-      renderExpenses(allExpenses);
-      renderLedger(allBookings);
       renderQrRoomOptions();
       renderTasks();
       renderShifts();
       renderComplaints();
       renderLost();
-      renderReports(occupiedCount, netProfit);
     }
 
     function renderAlerts() {
@@ -1340,7 +1365,7 @@
               <option value="cleaning" ${r.status === "cleaning" ? "selected" : ""}>${t("stCleaning")}</option>
               <option value="maintenance" ${r.status === "maintenance" ? "selected" : ""}>${t("stMaintenance")}</option>
             </select>
-            <button class="btn btn-del" onclick="deleteRoom('${r.id}', '${r.room_number}')">${t("deleteBtn")}</button>
+            ${isOwner() ? `<button class="btn btn-del" onclick="deleteRoom('${r.id}', '${r.room_number}')">${t("deleteBtn")}</button>` : ""}
           </div>
         </div>
       `).join("");
@@ -1449,7 +1474,7 @@
               <option value="in_progress" ${item.status === "in_progress" ? "selected" : ""}>قيد التنفيذ</option>
               <option value="done" ${item.status === "done" ? "selected" : ""}>مكتمل</option>
             </select>
-            <button class="btn btn-del" onclick="deleteTask('${item.id}')">${t("deleteBtn")}</button>
+            ${isOwner() ? `<button class="btn btn-del" onclick="deleteTask('${item.id}')">${t("deleteBtn")}</button>` : ""}
           </div>
         </div>
       `).join("");
@@ -1642,6 +1667,7 @@
     }
 
     async function addRoom() {
+      if (!isOwner()) return alert("هذه الصلاحية للمالك فقط.");
       const room_number = document.getElementById("room_number").value.trim();
       const room_type = document.getElementById("room_type").value.trim() || "Standard";
       const price_per_night = Number(document.getElementById("price").value);
@@ -1663,6 +1689,7 @@
     }
 
     async function deleteRoom(roomId, roomNumber) {
+      if (!isOwner()) return alert("هذه الصلاحية للمالك فقط.");
       if (!confirm(roomNumber + " — Delete?")) return;
       const { error } = await db.from("rooms").delete().eq("id", roomId);
       if (error) return alert(error.message);
@@ -1670,6 +1697,7 @@
     }
 
     async function addExpense() {
+      if (!isOwner()) return;
       const title = document.getElementById("exp_title").value.trim();
       const category = document.getElementById("exp_category").value;
       const amount = Number(document.getElementById("exp_amount").value);
@@ -1684,6 +1712,7 @@
     }
 
     async function deleteExpense(expenseId, title) {
+      if (!isOwner()) return;
       if (!confirm(title + " — Delete?")) return;
       const { error } = await db.from("expenses").delete().eq("id", expenseId);
       if (error) return alert(error.message);
@@ -1713,6 +1742,7 @@
     }
 
     async function deleteTask(taskId) {
+      if (!isOwner()) return;
       const { error } = await db.from("department_tasks").delete().eq("id", taskId);
       if (error) return alert(error.message);
       loadDashboard();
