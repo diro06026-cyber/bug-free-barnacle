@@ -116,6 +116,22 @@
     }
     .alert-chip.urgent { background: #fee2e2; color: #991b1b; }
 
+    .toast-popup {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-end: 20px;
+      max-width: 360px;
+      background: #0f172a;
+      color: #fff;
+      border-inline-start: 5px solid #f59e0b;
+      padding: 14px 16px;
+      border-radius: 14px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.3);
+      z-index: 100;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
     .login-wrap {
       max-width: 420px;
       margin: 44px auto;
@@ -214,6 +230,7 @@
     .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
     .btn-green { background: var(--green); color: #fff; }
     .btn-logout { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; font-size: 12px; }
+    .btn-sound { background: rgba(245, 158, 11, 0.22); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.45); padding: 6px 11px; font-size: 12px; }
     .btn-checkout { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; flex: 1; }
     .btn-print { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; flex: 1; }
     .btn-del { background: #fee2e2; color: #b91c1c; padding: 8px 12px; }
@@ -274,6 +291,9 @@
 </head>
 <body>
 
+  <!-- إشعار منبثق فوري عند وصول طلب صيانة أو قسم -->
+  <div id="realtime-toast" class="toast-popup hidden"></div>
+
   <!-- شاشة طلبات النزيل عبر QR Code -->
   <div id="qr-guest-screen" class="login-wrap hidden">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -316,6 +336,7 @@
           <button class="lang-btn" id="lang-tr" onclick="setLanguage('tr')">TR</button>
           <button class="lang-btn" id="lang-fa" onclick="setLanguage('fa')">FA</button>
         </div>
+        <button class="btn btn-sound hidden" id="btn-sound-test" onclick="enableAndTestSound()" data-i18n="soundBtn">تفعيل الصوت</button>
         <div class="conn-pill">
           <span class="dot" id="status-dot"></span>
           <span id="status">بانتظار تسجيل الدخول</span>
@@ -461,9 +482,9 @@
           <div class="field">
             <label data-i18n="deptLabel">القسم المختص</label>
             <select id="task_dept">
-              <option value="المطعم">المطعم</option>
               <option value="الصيانة">الصيانة</option>
               <option value="التدبير المنزلي">التدبير المنزلي</option>
+              <option value="المطعم">المطعم</option>
               <option value="المحاسبة">المحاسبة</option>
               <option value="الاستقبال">الاستقبال</option>
             </select>
@@ -475,13 +496,13 @@
           <div class="field">
             <label data-i18n="priorityLabel">الأولوية</label>
             <select id="task_priority">
-              <option value="عادي">عادي</option>
               <option value="عاجل">عاجل</option>
+              <option value="عادي">عادي</option>
             </select>
           </div>
           <div class="field">
             <label data-i18n="taskDescLabel">الطلب / المهمة</label>
-            <input id="task_title" type="text" placeholder="مثال: تنظيف غرفة أو طلب عشاء" />
+            <input id="task_title" type="text" placeholder="مثال: تصليح التكييف أو تنظيف غرفة" />
           </div>
         </div>
         <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="addDepartmentTask()" data-i18n="sendTaskBtn">إرسال إلى القسم</button>
@@ -745,7 +766,7 @@
     const I18N = {
       ar: {
         dir: "rtl", subtitle: "نظام إدارة الفنادق المتكامل", waitLogin: "بانتظار تسجيل الدخول",
-        connected: "متصل بأمان", loggedOut: "تم تسجيل الخروج", logout: "خروج",
+        connected: "متصل بأمان", loggedOut: "تم تسجيل الخروج", logout: "خروج", soundBtn: "تفعيل الصوت",
         loginTitle: "تسجيل دخول الموظفين", loginDesc: "أدخل البريد الإلكتروني وكلمة المرور المخصصة لفندقك.",
         emailLabel: "البريد الإلكتروني", passLabel: "كلمة المرور", loginBtn: "دخول إلى النظام",
         statTotal: "إجمالي الغرف", statAvailable: "غرف متاحة", statOccupied: "غرف مشغولة", statRevenue: "الإيرادات المحصلة",
@@ -789,7 +810,7 @@
       },
       ku: {
         dir: "rtl", subtitle: "سیستەمی تەواوی بەڕێوەبردنی هۆتێل", waitLogin: "چاوەڕوانی چوونەژوورەوە",
-        connected: "بە سەلامەتی پەیوەستە", loggedOut: "چوونەدەرەوە ئەنجامدرا", logout: "دەرچوون",
+        connected: "بە سەلامەتی پەیوەستە", loggedOut: "چوونەدەرەوە ئەنجامدرا", logout: "دەرچوون", soundBtn: "چالاککردنی دەنگ",
         loginTitle: "چوونەژوورەوەی کارمەندان", loginDesc: "ئیمەیڵ و وشەی نهێنی تایبەت بە هۆتێلەکەت بنووسە.",
         emailLabel: "ئیمەیڵ", passLabel: "وشەی نهێنی", loginBtn: "چوونە ناو سیستەم",
         statTotal: "کۆی ژوورەکان", statAvailable: "ژووری بەردەست", statOccupied: "ژووری گیراو", statRevenue: "داهاتی کۆکراوە",
@@ -833,7 +854,7 @@
       },
       en: {
         dir: "ltr", subtitle: "All-in-One Hotel Management System", waitLogin: "Awaiting login",
-        connected: "Securely Connected", loggedOut: "Logged out", logout: "Logout",
+        connected: "Securely Connected", loggedOut: "Logged out", logout: "Logout", soundBtn: "Enable Sound",
         loginTitle: "Staff Login", loginDesc: "Enter your hotel staff email and password.",
         emailLabel: "Email", passLabel: "Password", loginBtn: "Sign In",
         statTotal: "Total Rooms", statAvailable: "Available", statOccupied: "Occupied", statRevenue: "Revenue",
@@ -877,7 +898,7 @@
       },
       tr: {
         dir: "ltr", subtitle: "Entegre Otel Yönetim Sistemi", waitLogin: "Giriş bekleniyor",
-        connected: "Güvenli Bağlantı", loggedOut: "Çıkış yapıldı", logout: "Çıkış",
+        connected: "Güvenli Bağlantı", loggedOut: "Çıkış yapıldı", logout: "Çıkış", soundBtn: "Sesi Aç",
         loginTitle: "Personel Girişi", loginDesc: "Otelinize tanımlı e-posta ve şifreyi girin.",
         emailLabel: "E-posta", passLabel: "Şifre", loginBtn: "Giriş Yap",
         statTotal: "Toplam Oda", statAvailable: "Müsait", statOccupied: "Dolu", statRevenue: "Tahsilat",
@@ -921,7 +942,7 @@
       },
       fa: {
         dir: "rtl", subtitle: "سامانه جامع مدیریت هتل", waitLogin: "در انتظار ورود",
-        connected: "متصل و ایمن", loggedOut: "خارج شدید", logout: "خروج",
+        connected: "متصل و ایمن", loggedOut: "خارج شدید", logout: "خروج", soundBtn: "فعال‌سازی صدا",
         loginTitle: "ورود کارکنان", loginDesc: "ایمیل و رمز عبور هتل خود را وارد کنید.",
         emailLabel: "ایمیل", passLabel: "رمز عبور", loginBtn: "ورود به سامانه",
         statTotal: "کل اتاق‌ها", statAvailable: "آزاد", statOccupied: "اشغال", statRevenue: "درآمد دریافتی",
@@ -969,6 +990,8 @@
     let activeHotelId = null;
     let activeHotelName = "Rx-hotel";
     let currentUserRole = "staff";
+    let tasksChannel = null;
+    let audioCtx = null;
     let allRooms = [];
     let allBookings = [];
     let allExpenses = [];
@@ -979,6 +1002,78 @@
 
     function t(key) {
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
+    }
+
+    function playNotificationSound() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = [880, 1174.66];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+          gain.gain.setValueAtTime(0.28, now + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.25);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.18);
+          osc.stop(now + idx * 0.18 + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    function showToastNotification(htmlText) {
+      const toast = document.getElementById("realtime-toast");
+      toast.innerHTML = htmlText;
+      toast.classList.remove("hidden");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 6500);
+    }
+
+    function enableAndTestSound() {
+      playNotificationSound();
+      showToastNotification("تم تفعيل الإشعارات الصوتية الفورية للصيانة والأقسام.");
+    }
+
+    function subscribeToTasks() {
+      if (tasksChannel) {
+        db.removeChannel(tasksChannel);
+        tasksChannel = null;
+      }
+      if (!activeHotelId) return;
+
+      tasksChannel = db
+        .channel("rx-hotel-tasks-" + activeHotelId)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "department_tasks",
+            filter: "hotel_id=eq." + activeHotelId
+          },
+          (payload) => {
+            const newTask = payload.new || {};
+            playNotificationSound();
+            loadDashboard();
+            const deptName = newTask.department || "الأقسام";
+            const roomNum = newTask.room_number || "-";
+            const taskTitle = newTask.title || "";
+            showToastNotification(
+              `<strong>إشعار جديد — قسم ${deptName}</strong><br>` +
+              `${t("roomWord")}: <strong>${roomNum}</strong> | ${taskTitle}`
+            );
+          }
+        )
+        .subscribe();
     }
 
     function isOwner() {
@@ -1073,6 +1168,7 @@
     }
 
     async function signInUser() {
+      playNotificationSound();
       const email = document.getElementById("login_email").value.trim();
       const password = document.getElementById("login_password").value;
       const errEl = document.getElementById("auth-error");
@@ -1092,12 +1188,17 @@
     }
 
     async function signOutUser() {
+      if (tasksChannel) {
+        db.removeChannel(tasksChannel);
+        tasksChannel = null;
+      }
       await db.auth.signOut();
       activeHotelId = null;
       currentUserRole = "staff";
       document.getElementById("app-screen").classList.add("hidden");
       document.getElementById("alerts-bar").classList.add("hidden");
       document.getElementById("btn-logout").classList.add("hidden");
+      document.getElementById("btn-sound-test").classList.add("hidden");
       document.getElementById("auth-screen").classList.remove("hidden");
       document.getElementById("hotel-subtitle").textContent = t("subtitle");
       document.getElementById("status").textContent = t("loggedOut");
@@ -1110,12 +1211,14 @@
       const authScreen = document.getElementById("auth-screen");
       const appScreen = document.getElementById("app-screen");
       const logoutBtn = document.getElementById("btn-logout");
+      const soundBtn = document.getElementById("btn-sound-test");
 
       if (!user) {
         authScreen.classList.remove("hidden");
         appScreen.classList.add("hidden");
         document.getElementById("alerts-bar").classList.add("hidden");
         logoutBtn.classList.add("hidden");
+        soundBtn.classList.add("hidden");
         document.getElementById("status").textContent = t("waitLogin");
         return;
       }
@@ -1145,8 +1248,10 @@
       appScreen.classList.remove("hidden");
       document.getElementById("alerts-bar").classList.remove("hidden");
       logoutBtn.classList.remove("hidden");
+      soundBtn.classList.remove("hidden");
       document.getElementById("hotel-subtitle").textContent = activeHotelName + " • " + user.email + " (" + currentUserRole + ")";
       switchTab("reception");
+      subscribeToTasks();
       loadDashboard();
     }
 
@@ -1259,13 +1364,17 @@
       const dueCheckoutToday = allBookings.filter(b => b.booking_status === "checked_in" && b.check_out === today);
       const pendingTasks = allTasks.filter(item => item.status !== "done");
       const qrPending = pendingTasks.filter(item => item.source === "qr_guest");
+      const maintPending = pendingTasks.filter(item => item.department === "الصيانة");
 
       const chips = [];
+      if (maintPending.length > 0) {
+        chips.push(`<span class="alert-chip urgent">طلبات صيانة معلقة: ${maintPending.length}</span>`);
+      }
       if (dueCheckoutToday.length > 0) {
         chips.push(`<span class="alert-chip urgent">مغادرات اليوم: ${dueCheckoutToday.length}</span>`);
       }
       if (pendingTasks.length > 0) {
-        chips.push(`<span class="alert-chip">طلبات قيد المتابعة: ${pendingTasks.length}</span>`);
+        chips.push(`<span class="alert-chip">إجمالي مهام الأقسام: ${pendingTasks.length}</span>`);
       }
       if (qrPending.length > 0) {
         chips.push(`<span class="alert-chip urgent">طلبات QR جديدة: ${qrPending.length}</span>`);
