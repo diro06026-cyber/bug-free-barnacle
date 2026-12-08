@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rx-hotel — نظام إدارة الفنادق الذكي</title>
+  <title>Rx-hotel — نظام إدارة الفنادق المتكامل</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -21,22 +21,23 @@
       --green: #059669;
       --red: #dc2626;
       --blue: #2563eb;
+      --purple: #7c3aed;
     }
 
     * { box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 48px; }
 
     .topbar {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #fff;
-      padding: 16px 20px;
+      padding: 14px 18px;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
       position: sticky;
       top: 0;
       z-index: 50;
     }
     .topbar-inner {
-      max-width: 1100px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -51,7 +52,7 @@
       display: flex; align-items: center; justify-content: center;
       font-weight: 800; font-size: 18px; color: #fff;
     }
-    .brand h1 { margin: 0; font-size: 20px; font-weight: 800; }
+    .brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
     .brand small { color: #cbd5e1; font-size: 12px; display: block; }
 
     .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -69,7 +70,7 @@
       color: #cbd5e1;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 8px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -86,9 +87,38 @@
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
 
+    .alert-banner {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+    .alert-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-inline-start: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .alert-items { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .alert-chip {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .alert-chip.urgent { background: #fee2e2; color: #991b1b; }
+
     .login-wrap {
       max-width: 420px;
-      margin: 48px auto;
+      margin: 44px auto;
       background: var(--card);
       padding: 24px;
       border-radius: 18px;
@@ -96,12 +126,12 @@
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
     }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 18px 16px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .stat-box {
       background: var(--card);
@@ -119,16 +149,17 @@
     .stat-box.red::after { background: var(--red); }
     .stat-box.gold::after { background: var(--accent); }
     .stat-box.blue::after { background: var(--blue); }
-    .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
-    .stat-val { font-size: 22px; font-weight: 800; margin-top: 4px; display: block; }
+    .stat-box.purple::after { background: var(--purple); }
+    .stat-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 21px; font-weight: 800; margin-top: 4px; display: block; }
 
     .tabs {
-      display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap;
+      display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap;
       background: #e2e8f0; padding: 5px; border-radius: 14px;
     }
     .tab-btn {
-      flex: 1; min-width: 105px; border: none; background: transparent; padding: 10px 10px;
-      border-radius: 10px; font-weight: 700; font-size: 13px; color: #475569;
+      flex: 1; min-width: 105px; border: none; background: transparent; padding: 9px 10px;
+      border-radius: 10px; font-weight: 700; font-size: 12px; color: #475569;
       cursor: pointer;
     }
     .tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
@@ -138,27 +169,27 @@
       padding: 18px;
       border-radius: 16px;
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    .panel-title { margin: 0 0 14px; font-size: 16px; font-weight: 800; color: var(--primary); }
+    .panel-title { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: var(--primary); }
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
     }
-    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
     .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
-    input, select {
+    input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
-      font-size: 14px;
+      font-size: 13px;
       background: #f8fafc;
       color: var(--text);
       outline: none;
     }
-    input:focus, select:focus { border-color: var(--accent); background: #fff; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #fff; }
 
     .search-bar {
       margin-bottom: 14px;
@@ -166,12 +197,12 @@
       border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 14px;
+      font-size: 13px;
       width: 100%;
     }
 
     .btn {
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: none;
       font-weight: 700;
@@ -181,6 +212,7 @@
     }
     .btn-primary { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; }
     .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
     .btn-logout { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 6px 12px; font-size: 12px; }
     .btn-checkout { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; flex: 1; }
     .btn-print { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; flex: 1; }
@@ -188,16 +220,16 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 14px;
     }
     .card {
       background: var(--card);
       border-radius: 16px;
-      padding: 16px;
+      padding: 15px;
       border: 1px solid var(--border);
       border-top: 5px solid var(--green);
-      display: flex; flex-direction: column; gap: 10px;
+      display: flex; flex-direction: column; gap: 9px;
     }
     .card.occupied { border-top-color: var(--red); }
     .card.cleaning { border-top-color: var(--accent); }
@@ -205,41 +237,75 @@
     .card.booking-card { border-top-color: var(--blue); }
     .card.history-card { border-top-color: #64748b; }
     .card.expense-card { border-top-color: var(--red); }
+    .card.task-card { border-top-color: var(--purple); }
 
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .room-num { font-size: 17px; font-weight: 800; color: var(--primary); }
-    .badge { padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .room-num { font-size: 16px; font-weight: 800; color: var(--primary); }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
     .badge.available { background: #d1fae5; color: #065f46; }
     .badge.occupied { background: #fee2e2; color: #991b1b; }
     .badge.cleaning { background: #fef3c7; color: #92400e; }
     .badge.maintenance { background: #e2e8f0; color: #334155; }
     .badge.blue { background: #dbeafe; color: #1e40af; }
+    .badge.purple { background: #ede9fe; color: #5b21b6; }
 
-    .meta { font-size: 13px; color: #475569; display: flex; flex-direction: column; gap: 4px; }
+    .meta { font-size: 12.5px; color: #475569; display: flex; flex-direction: column; gap: 4px; }
     .note-box { background: #f8fafc; border-radius: 8px; padding: 6px 10px; font-size: 12px; color: #334155; border: 1px solid var(--border); }
     .price-tag { font-size: 15px; font-weight: 800; color: var(--primary); }
     .actions { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
-    .actions select { flex: 1; padding: 8px; font-size: 13px; }
+    .actions select { flex: 1; padding: 8px; font-size: 12px; }
+
+    .qr-box {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    }
+    .qr-link-text { font-size: 12px; word-break: break-all; color: var(--blue); font-weight: 700; margin: 6px 0; }
 
     .table-wrap { overflow-x: auto; background: var(--card); border-radius: 16px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 12px 14px; text-align: start; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th, td { padding: 11px 13px; text-align: start; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { background: #f8fafc; color: var(--primary); font-weight: 800; }
 
     .hidden { display: none; }
-    .empty-msg { color: var(--muted); font-size: 14px; text-align: center; padding: 20px; background: #fff; border-radius: 12px; border: 1px dashed var(--border); }
+    .empty-msg { color: var(--muted); font-size: 13px; text-align: center; padding: 18px; background: #fff; border-radius: 12px; border: 1px dashed var(--border); }
     .err-text { color: var(--red); font-size: 13px; font-weight: 700; margin-top: 8px; }
+    .ok-text { color: var(--green); font-size: 13px; font-weight: 700; margin-top: 8px; }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
+  <!-- شاشة طلبات النزيل عبر QR Code -->
+  <div id="qr-guest-screen" class="login-wrap hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <h3 class="panel-title" style="margin:0;">Rx-hotel — خدمة النزيل الذكية</h3>
+      <span class="badge blue" id="qr-room-badge">غرفة -</span>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin:0 0 14px;">اطلب من المطعم أو الغسيل أو التنظيف أو الصيانة وسيصلك فريق القسم فوراً.</p>
+    <div class="field">
+      <label>القسم المطلوب</label>
+      <select id="qr_dept">
+        <option value="المطعم">المطعم والضيافة</option>
+        <option value="التدبير المنزلي">التدبير المنزلي (مناشف / تنظيف)</option>
+        <option value="الصيانة">الصيانة الفنية</option>
+        <option value="الاستقبال">الاستقبال</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>تفاصيل الطلب</label>
+      <textarea id="qr_title" rows="3" placeholder="مثال: مناشف إضافية، قهوة، أو فحص التكييف..."></textarea>
+    </div>
+    <button class="btn btn-gold" style="width:100%;" onclick="submitGuestQrRequest()">إرسال الطلب الآن</button>
+    <div id="qr-msg"></div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar" id="main-topbar">
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-logo">Rx</div>
         <div>
           <h1>Rx-hotel</h1>
-          <small id="hotel-subtitle">نظام إدارة الفنادق والحجوزات الاحترافي</small>
+          <small id="hotel-subtitle">نظام إدارة الفنادق المتكامل</small>
         </div>
       </div>
       <div class="top-actions">
@@ -247,6 +313,8 @@
           <button class="lang-btn active" id="lang-ar" onclick="setLanguage('ar')">عربي</button>
           <button class="lang-btn" id="lang-ku" onclick="setLanguage('ku')">کوردی</button>
           <button class="lang-btn" id="lang-en" onclick="setLanguage('en')">EN</button>
+          <button class="lang-btn" id="lang-tr" onclick="setLanguage('tr')">TR</button>
+          <button class="lang-btn" id="lang-fa" onclick="setLanguage('fa')">FA</button>
         </div>
         <div class="conn-pill">
           <span class="dot" id="status-dot"></span>
@@ -257,6 +325,15 @@
     </div>
   </header>
 
+  <!-- شريط التنبيهات التلقائية -->
+  <div class="alert-banner hidden" id="alerts-bar">
+    <div class="alert-box">
+      <strong id="alerts-title">تنبيهات تلقائية:</strong>
+      <div class="alert-items" id="alerts-list"></div>
+    </div>
+  </div>
+
+  <!-- شاشة تسجيل الدخول -->
   <div id="auth-screen" class="login-wrap">
     <h3 class="panel-title" style="margin-bottom:6px;" data-i18n="loginTitle">تسجيل دخول الموظفين</h3>
     <p style="margin:0 0 16px; font-size:13px; color:var(--muted);" data-i18n="loginDesc">أدخل البريد الإلكتروني وكلمة المرور المخصصة لفندقك.</p>
@@ -272,6 +349,7 @@
     <div id="auth-error" class="err-text"></div>
   </div>
 
+  <!-- لوحة التحكم -->
   <div id="app-screen" class="container hidden">
     <div class="stats">
       <div class="stat-box">
@@ -293,13 +371,17 @@
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" id="tab-reception" onclick="switchTab('reception')" data-i18n="tabReception">الاستقبال والحجوزات</button>
+      <button class="tab-btn active" id="tab-reception" onclick="switchTab('reception')" data-i18n="tabReception">الاستقبال</button>
+      <button class="tab-btn" id="tab-departments" onclick="switchTab('departments')" data-i18n="tabDepartments">الأقسام و QR</button>
+      <button class="tab-btn" id="tab-shifts" onclick="switchTab('shifts')" data-i18n="tabShifts">المناوبات</button>
+      <button class="tab-btn" id="tab-care" onclick="switchTab('care')" data-i18n="tabCare">الشكاوى والمفقودات</button>
       <button class="tab-btn" id="tab-history" onclick="switchTab('history')" data-i18n="tabHistory">سجل الحجوزات</button>
-      <button class="tab-btn" id="tab-rooms" onclick="switchTab('rooms')" data-i18n="tabRooms">إدارة الغرف</button>
+      <button class="tab-btn" id="tab-rooms" onclick="switchTab('rooms')" data-i18n="tabRooms">الغرف</button>
       <button class="tab-btn" id="tab-accounts" onclick="switchTab('accounts')" data-i18n="tabAccounts">الحسابات</button>
+      <button class="tab-btn" id="tab-reports" onclick="switchTab('reports')" data-i18n="tabReports">تقارير الإدارة</button>
     </div>
 
-    <!-- الاستقبال والحجوزات -->
+    <!-- 1. الاستقبال والحجوزات -->
     <div id="view-reception">
       <div class="panel">
         <h3 class="panel-title" data-i18n="checkinTitle">تسجيل دخول نزيل جديد (Check-in)</h3>
@@ -329,9 +411,9 @@
           <div class="field">
             <label data-i18n="currencyLabel">العملة</label>
             <select id="booking_currency">
-              <option value="IQD">IQD — دينار عراقي</option>
-              <option value="USD">USD — دولار أمريكي ($)</option>
-              <option value="EUR">EUR — يورو (€)</option>
+              <option value="IQD">IQD</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
             </select>
           </div>
           <div class="field">
@@ -344,7 +426,7 @@
           </div>
           <div class="field" style="grid-column: 1 / -1;">
             <label data-i18n="notesLabel">ملاحظات الحجز</label>
-            <input id="booking_notes" type="text" data-i18n-ph="notesPh" placeholder="مثال: سرير إضافي، وصول متأخر، مرافقين..." />
+            <input id="booking_notes" type="text" data-i18n-ph="notesPh" placeholder="ملاحظات إضافية..." />
           </div>
         </div>
         <button class="btn btn-gold" style="width:100%; margin-top:6px;" onclick="createBooking()" data-i18n="confirmCheckinBtn">تأكيد تسجيل الدخول</button>
@@ -355,14 +437,161 @@
       <div id="bookings-list" class="grid"></div>
     </div>
 
-    <!-- سجل الحجوزات السابقة -->
+    <!-- 2. ربط الأقسام وخدمة QR Code للنزيل -->
+    <div id="view-departments" class="hidden">
+      <div class="panel">
+        <h3 class="panel-title" data-i18n="qrGeneratorTitle">توليد رمز QR لطلبات النزيل حسب الغرفة</h3>
+        <div class="qr-box">
+          <div style="flex:1; min-width:200px;">
+            <label style="font-size:12px; font-weight:700; color:var(--muted);" data-i18n="selectQrRoom">اختر رقم الغرفة</label>
+            <select id="qr_room_select" onchange="updateQrPreview()" style="margin-top:4px;"></select>
+            <div class="qr-link-text" id="qr-link-preview"></div>
+            <div class="actions">
+              <button class="btn btn-primary" onclick="copyQrLink()" data-i18n="copyLinkBtn">نسخ رابط النزيل</button>
+              <button class="btn btn-gold" onclick="openQrGuestPreview()" data-i18n="openQrBtn">فتح شاشة النزيل</button>
+            </div>
+          </div>
+          <img id="qr-img" alt="QR Code" width="132" height="132" style="border-radius:10px; background:#fff; padding:6px; border:1px solid var(--border);" />
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-title" data-i18n="sendDeptTaskTitle">إرسال مهمة أو طلب بين الأقسام</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="deptLabel">القسم المختص</label>
+            <select id="task_dept">
+              <option value="المطعم">المطعم</option>
+              <option value="الصيانة">الصيانة</option>
+              <option value="التدبير المنزلي">التدبير المنزلي</option>
+              <option value="المحاسبة">المحاسبة</option>
+              <option value="الاستقبال">الاستقبال</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="roomNumberLabel">رقم الغرفة</label>
+            <input id="task_room" type="text" placeholder="مثال: 102" />
+          </div>
+          <div class="field">
+            <label data-i18n="priorityLabel">الأولوية</label>
+            <select id="task_priority">
+              <option value="عادي">عادي</option>
+              <option value="عاجل">عاجل</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="taskDescLabel">الطلب / المهمة</label>
+            <input id="task_title" type="text" placeholder="مثال: تنظيف غرفة أو طلب عشاء" />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="addDepartmentTask()" data-i18n="sendTaskBtn">إرسال إلى القسم</button>
+      </div>
+
+      <h3 class="panel-title" data-i18n="deptTasksListTitle">مهام وطلبات الأقسام (بما فيها طلبات QR)</h3>
+      <div id="tasks-list" class="grid"></div>
+    </div>
+
+    <!-- 3. نظام تسليم واستلام المناوبات -->
+    <div id="view-shifts" class="hidden">
+      <div class="panel">
+        <h3 class="panel-title" data-i18n="shiftFormTitle">تسجيل تسليم واستلام مناوبة (Shift Handover)</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="fromStaffLabel">الموظف المسلّم</label>
+            <input id="shift_from" type="text" placeholder="اسم الموظف المغادر للمناوبة" />
+          </div>
+          <div class="field">
+            <label data-i18n="toStaffLabel">الموظف المستلم</label>
+            <input id="shift_to" type="text" placeholder="اسم الموظف المستلم للمناوبة" />
+          </div>
+          <div class="field">
+            <label>عهدة الصندوق (IQD)</label>
+            <input id="shift_iqd" type="number" placeholder="0" />
+          </div>
+          <div class="field">
+            <label>عهدة الصندوق (USD)</label>
+            <input id="shift_usd" type="number" placeholder="0" />
+          </div>
+          <div class="field">
+            <label data-i18n="pendingReqLabel">الطلبات / المبالغ العالقة</label>
+            <input id="shift_pending" type="text" placeholder="مثال: دفعة متبقية غرفة 201" />
+          </div>
+          <div class="field">
+            <label data-i18n="notesLabel">ملاحظات المناوبة</label>
+            <input id="shift_notes" type="text" placeholder="ملاحظات تسليم الشفت" />
+          </div>
+        </div>
+        <button class="btn btn-gold" style="width:100%; margin-top:6px;" onclick="addShiftHandover()" data-i18n="saveShiftBtn">حفظ سجل المناوبة</button>
+      </div>
+
+      <h3 class="panel-title" data-i18n="shiftsHistoryTitle">سجل المناوبات السابقة</h3>
+      <div id="shifts-list" class="grid"></div>
+    </div>
+
+    <!-- 4. الشكاوى والمفقودات -->
+    <div id="view-care" class="hidden">
+      <div class="panel">
+        <h3 class="panel-title" data-i18n="complaintFormTitle">تسجيل شكوى نزيل ومتابعة حلها</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="guestNameLabel">اسم النزيل</label>
+            <input id="comp_guest" type="text" placeholder="اسم النزيل" />
+          </div>
+          <div class="field">
+            <label data-i18n="roomNumberLabel">رقم الغرفة</label>
+            <input id="comp_room" type="text" placeholder="رقم الغرفة" />
+          </div>
+          <div class="field">
+            <label data-i18n="deptLabel">القسم المختص</label>
+            <select id="comp_dept">
+              <option value="التدبير المنزلي">التدبير المنزلي</option>
+              <option value="الصيانة">الصيانة</option>
+              <option value="المطعم">المطعم</option>
+              <option value="الاستقبال">الاستقبال</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="complaintDetailsLabel">تفاصيل الشكوى</label>
+            <input id="comp_details" type="text" placeholder="اكتب تفاصيل الشكوى..." />
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%; margin-top:6px;" onclick="addComplaint()" data-i18n="saveComplaintBtn">تسجيل الشكوى</button>
+      </div>
+      <div id="complaints-list" class="grid" style="margin-bottom:22px;"></div>
+
+      <div class="panel">
+        <h3 class="panel-title" data-i18n="lostFormTitle">تسجيل المفقودات والأغراض المنسية</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label data-i18n="lostItemLabel">وصف الغرض المفقود</label>
+            <input id="lost_item" type="text" placeholder="مثال: شاحن، ساعة، حقيبة..." />
+          </div>
+          <div class="field">
+            <label data-i18n="roomNumberLabel">رقم الغرفة</label>
+            <input id="lost_room" type="text" placeholder="رقم الغرفة" />
+          </div>
+          <div class="field">
+            <label data-i18n="guestNameLabel">اسم النزيل</label>
+            <input id="lost_guest" type="text" placeholder="اسم النزيل" />
+          </div>
+          <div class="field">
+            <label data-i18n="phoneLabel">رقم الهاتف</label>
+            <input id="lost_phone" type="tel" placeholder="رقم الهاتف" />
+          </div>
+        </div>
+        <button class="btn btn-green" style="width:100%; margin-top:6px;" onclick="addLostItem()" data-i18n="saveLostBtn">حفظ في سجل المفقودات</button>
+      </div>
+      <div id="lost-list" class="grid"></div>
+    </div>
+
+    <!-- 5. سجل الحجوزات السابقة -->
     <div id="view-history" class="hidden">
       <h3 class="panel-title" data-i18n="historyTitle">سجل الحجوزات السابقة (المغادرون)</h3>
       <input id="search-history" class="search-bar" type="text" oninput="renderHistory()" data-i18n-ph="searchGuestPh" placeholder="بحث في السجل باسم النزيل، رقم الهوية، أو رقم الغرفة..." />
       <div id="history-list" class="grid"></div>
     </div>
 
-    <!-- إدارة الغرف -->
+    <!-- 6. إدارة الغرف -->
     <div id="view-rooms" class="hidden">
       <div class="panel">
         <h3 class="panel-title" data-i18n="addRoomTitle">إضافة غرفة جديدة</h3>
@@ -397,7 +626,7 @@
       <div id="rooms-list" class="grid"></div>
     </div>
 
-    <!-- الحسابات -->
+    <!-- 7. الحسابات -->
     <div id="view-accounts" class="hidden">
       <div class="stats">
         <div class="stat-box gold">
@@ -423,16 +652,16 @@
         <div class="form-grid">
           <div class="field">
             <label data-i18n="expTitleLabel">البيان / الوصف</label>
-            <input id="exp_title" type="text" data-i18n-ph="expTitlePh" placeholder="مثال: شراء مواد تنظيف" />
+            <input id="exp_title" type="text" placeholder="مثال: شراء مواد تنظيف" />
           </div>
           <div class="field">
             <label data-i18n="expCatLabel">التصنيف</label>
             <select id="exp_category">
-              <option value="تشغيل" data-i18n="catOps">تشغيل</option>
-              <option value="صيانة" data-i18n="catMaint">صيانة</option>
-              <option value="تنظيف" data-i18n="catClean">تنظيف</option>
-              <option value="رواتب" data-i18n="catSalary">رواتب</option>
-              <option value="عام" data-i18n="catGen">عام</option>
+              <option value="تشغيل">تشغيل</option>
+              <option value="صيانة">صيانة</option>
+              <option value="تنظيف">تنظيف</option>
+              <option value="رواتب">رواتب</option>
+              <option value="عام">عام</option>
             </select>
           </div>
           <div class="field">
@@ -450,7 +679,7 @@
       <h3 class="panel-title" data-i18n="expListTitle">سجل المصروفات</h3>
       <div id="expenses-list" class="grid" style="margin-bottom:20px;"></div>
 
-      <h3 class="panel-title" data-i18n="ledgerTitle">كشف الحجوزات والمدفوعات</h3>
+      <h3 class="panel-title" data-i18n="ledgerTitle">كشف الحجوزات والفواتير الإلكترونية</h3>
       <div class="table-wrap">
         <table>
           <thead>
@@ -462,10 +691,47 @@
               <th data-i18n="thTotal">الإجمالي</th>
               <th data-i18n="thPaid">المدفوع</th>
               <th data-i18n="thRem">المتبقي</th>
-              <th data-i18n="thReceipt">الإيصال</th>
+              <th data-i18n="thReceipt">الفاتورة</th>
             </tr>
           </thead>
           <tbody id="ledger-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 8. تقارير الإدارة -->
+    <div id="view-reports" class="hidden">
+      <div class="stats">
+        <div class="stat-box purple">
+          <span class="stat-label" data-i18n="repOccupancy">نسبة الإشغال الحالية</span>
+          <span class="stat-val" style="color:var(--purple);" id="rep-occupancy">0%</span>
+        </div>
+        <div class="stat-box green">
+          <span class="stat-label" data-i18n="accNet">صافي الربح</span>
+          <span class="stat-val" style="color:var(--green);" id="rep-net">0</span>
+        </div>
+        <div class="stat-box blue">
+          <span class="stat-label" data-i18n="repDoneTasks">المهام المنجزة</span>
+          <span class="stat-val" style="color:var(--blue);" id="rep-done-tasks">0</span>
+        </div>
+        <div class="stat-box red">
+          <span class="stat-label" data-i18n="repOpenComplaints">الشكاوى المفتوحة</span>
+          <span class="stat-val" style="color:var(--red);" id="rep-open-complaints">0</span>
+        </div>
+      </div>
+
+      <h3 class="panel-title" data-i18n="repDeptPerfTitle">أداء الأقسام</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="deptLabel">القسم</th>
+              <th data-i18n="repTotalTasks">إجمالي المهام</th>
+              <th data-i18n="repPendingTasks">قيد الانتظار</th>
+              <th data-i18n="repDoneTasks">مكتملة</th>
+            </tr>
+          </thead>
+          <tbody id="dept-perf-body"></tbody>
         </table>
       </div>
     </div>
@@ -478,313 +744,224 @@
 
     const I18N = {
       ar: {
-        dir: "rtl",
-        subtitle: "نظام إدارة الفنادق والحجوزات الاحترافي",
-        waitLogin: "بانتظار تسجيل الدخول",
-        connected: "متصل بأمان",
-        loggedOut: "تم تسجيل الخروج",
-        logout: "خروج",
-        loginTitle: "تسجيل دخول الموظفين",
-        loginDesc: "أدخل البريد الإلكتروني وكلمة المرور المخصصة لفندقك.",
-        emailLabel: "البريد الإلكتروني",
-        passLabel: "كلمة المرور",
-        loginBtn: "دخول إلى النظام",
-        statTotal: "إجمالي الغرف",
-        statAvailable: "غرف متاحة",
-        statOccupied: "غرف مشغولة",
-        statRevenue: "الإيرادات المحصلة",
-        tabReception: "الاستقبال والحجوزات",
-        tabHistory: "سجل الحجوزات",
-        tabRooms: "إدارة الغرف",
-        tabAccounts: "الحسابات",
-        checkinTitle: "تسجيل دخول نزيل جديد (Check-in)",
-        availableRoomLabel: "الغرفة المتاحة",
-        chooseRoom: "اختر الغرفة المتاحة...",
-        guestNameLabel: "اسم النزيل الكامل",
-        guestNamePh: "مثال: أحمد محمد",
-        idNumberLabel: "رقم الهوية / الباسبور",
-        idNumberPh: "رقم البطاقة أو الجواز",
-        phoneLabel: "رقم الهاتف",
-        checkoutDateLabel: "تاريخ المغادرة المتوقع",
-        currencyLabel: "العملة",
-        totalAmountLabel: "المبلغ الإجمالي",
-        paidAmountLabel: "المبلغ المدفوع",
-        notesLabel: "ملاحظات الحجز",
-        notesPh: "مثال: سرير إضافي، وصول متأخر، مرافقين...",
-        confirmCheckinBtn: "تأكيد تسجيل الدخول",
-        activeGuestsTitle: "النزلاء الحاليون (الحجوزات النشطة)",
-        historyTitle: "سجل الحجوزات السابقة (المغادرون)",
-        searchGuestPh: "بحث باسم النزيل، رقم الهوية، الهاتف، أو رقم الغرفة...",
-        searchRoomPh: "بحث برقم الغرفة أو نوعها...",
-        noGuests: "لا يوجد نزلاء مطابقون حالياً.",
-        noHistory: "لا توجد حجوزات سابقة مسجلة.",
-        addRoomTitle: "إضافة غرفة جديدة",
-        roomNumberLabel: "رقم الغرفة",
-        roomNumberPh: "مثال: 104",
-        roomTypeLabel: "نوع الغرفة",
-        roomTypePh: "مثال: مزدوجة / جناح",
-        priceLabel: "السعر لليلة",
-        initStatusLabel: "الحالة الابتدائية",
-        saveRoomBtn: "حفظ الغرفة",
-        allRoomsTitle: "حالة جميع الغرف",
-        noRooms: "لا توجد غرف مطابقة.",
-        stAvailable: "متاحة",
-        stOccupied: "مشغولة",
-        stCleaning: "تنظيف",
-        stMaintenance: "صيانة",
-        roomWord: "غرفة",
-        typeWord: "النوع",
-        perNight: "/ ليلة",
-        deleteBtn: "حذف",
-        idWord: "الهوية/الجواز",
-        phoneWord: "الهاتف",
-        inWord: "الدخول",
-        outWord: "المغادرة",
-        totalWord: "الإجمالي",
-        paidWord: "المدفوع",
-        remWord: "المتبقي",
-        noteWord: "ملاحظة",
-        checkoutBtn: "تسجيل مغادرة",
-        printBtn: "طباعة فاتورة",
-        accRevenue: "إجمالي الإيرادات",
-        accExpenses: "إجمالي المصروفات",
-        accNet: "صافي الربح",
-        accDue: "متبقي بذمة النزلاء",
-        addExpTitle: "تسجيل مصروف جديد",
-        expTitleLabel: "البيان / الوصف",
-        expTitlePh: "مثال: شراء مواد تنظيف",
-        expCatLabel: "التصنيف",
-        catOps: "تشغيل",
-        catMaint: "صيانة",
-        catClean: "تنظيف",
-        catSalary: "رواتب",
-        catGen: "عام",
-        expAmountLabel: "المبلغ",
-        expDateLabel: "التاريخ",
-        saveExpBtn: "حفظ المصروف",
-        expListTitle: "سجل المصروفات",
-        noExpenses: "لا توجد مصروفات مسجلة بعد.",
-        dateWord: "التاريخ",
-        delExpBtn: "حذف المصروف",
-        ledgerTitle: "كشف الحجوزات والمدفوعات",
-        thGuest: "النزيل",
-        thRoom: "الغرفة",
-        thStatus: "الحالة",
-        thCurr: "العملة",
-        thTotal: "الإجمالي",
-        thPaid: "المدفوع",
-        thRem: "المتبقي",
-        thReceipt: "الإيصال",
-        guestIn: "مقيم",
-        guestOut: "مغادر",
-        noLedger: "لا توجد حجوزات مسجلة.",
-        receiptHeading: "إيصال حجز وفاتورة إقامة"
+        dir: "rtl", subtitle: "نظام إدارة الفنادق المتكامل", waitLogin: "بانتظار تسجيل الدخول",
+        connected: "متصل بأمان", loggedOut: "تم تسجيل الخروج", logout: "خروج",
+        loginTitle: "تسجيل دخول الموظفين", loginDesc: "أدخل البريد الإلكتروني وكلمة المرور المخصصة لفندقك.",
+        emailLabel: "البريد الإلكتروني", passLabel: "كلمة المرور", loginBtn: "دخول إلى النظام",
+        statTotal: "إجمالي الغرف", statAvailable: "غرف متاحة", statOccupied: "غرف مشغولة", statRevenue: "الإيرادات المحصلة",
+        tabReception: "الاستقبال", tabDepartments: "الأقسام و QR", tabShifts: "المناوبات",
+        tabCare: "الشكاوى والمفقودات", tabHistory: "سجل الحجوزات", tabRooms: "الغرف",
+        tabAccounts: "الحسابات", tabReports: "تقارير الإدارة",
+        checkinTitle: "تسجيل دخول نزيل جديد (Check-in)", availableRoomLabel: "الغرفة المتاحة",
+        chooseRoom: "اختر الغرفة المتاحة...", guestNameLabel: "اسم النزيل الكامل", guestNamePh: "مثال: أحمد محمد",
+        idNumberLabel: "رقم الهوية / الباسبور", idNumberPh: "رقم البطاقة أو الجواز", phoneLabel: "رقم الهاتف",
+        checkoutDateLabel: "تاريخ المغادرة المتوقع", currencyLabel: "العملة", totalAmountLabel: "المبلغ الإجمالي",
+        paidAmountLabel: "المبلغ المدفوع", notesLabel: "ملاحظات الحجز", notesPh: "ملاحظات إضافية...",
+        confirmCheckinBtn: "تأكيد تسجيل الدخول", activeGuestsTitle: "النزلاء الحاليون (الحجوزات النشطة)",
+        historyTitle: "سجل الحجوزات السابقة (المغادرون)", searchGuestPh: "بحث بالاسم، الهوية، الهاتف، أو الغرفة...",
+        searchRoomPh: "بحث برقم الغرفة أو نوعها...", noGuests: "لا يوجد نزلاء مطابقون.", noHistory: "لا توجد حجوزات سابقة.",
+        addRoomTitle: "إضافة غرفة جديدة", roomNumberLabel: "رقم الغرفة", roomNumberPh: "مثال: 104",
+        roomTypeLabel: "نوع الغرفة", roomTypePh: "مثال: مزدوجة / جناح", priceLabel: "السعر لليلة",
+        initStatusLabel: "الحالة الابتدائية", saveRoomBtn: "حفظ الغرفة", allRoomsTitle: "حالة جميع الغرف",
+        noRooms: "لا توجد غرف مطابقة.", stAvailable: "متاحة", stOccupied: "مشغولة", stCleaning: "تنظيف", stMaintenance: "صيانة",
+        roomWord: "غرفة", typeWord: "النوع", perNight: "/ ليلة", deleteBtn: "حذف",
+        idWord: "الهوية/الجواز", phoneWord: "الهاتف", inWord: "الدخول", outWord: "المغادرة",
+        totalWord: "الإجمالي", paidWord: "المدفوع", remWord: "المتبقي", noteWord: "ملاحظة",
+        checkoutBtn: "مغادرة", printBtn: "فاتورة إلكترونية",
+        accRevenue: "إجمالي الإيرادات", accExpenses: "إجمالي المصروفات", accNet: "صافي الربح", accDue: "متبقي بذمة النزلاء",
+        addExpTitle: "تسجيل مصروف جديد", expTitleLabel: "البيان / الوصف", expCatLabel: "التصنيف",
+        expAmountLabel: "المبلغ", expDateLabel: "التاريخ", saveExpBtn: "حفظ المصروف", expListTitle: "سجل المصروفات",
+        noExpenses: "لا توجد مصروفات مسجلة.", dateWord: "التاريخ", delExpBtn: "حذف المصروف",
+        ledgerTitle: "كشف الحجوزات والفواتير الإلكترونية", thGuest: "النزيل", thRoom: "الغرفة", thStatus: "الحالة",
+        thCurr: "العملة", thTotal: "الإجمالي", thPaid: "المدفوع", thRem: "المتبقي", thReceipt: "الفاتورة",
+        guestIn: "مقيم", guestOut: "مغادر", noLedger: "لا توجد حجوزات.",
+        qrGeneratorTitle: "توليد رمز QR لطلبات النزيل حسب الغرفة", selectQrRoom: "اختر رقم الغرفة",
+        copyLinkBtn: "نسخ رابط النزيل", openQrBtn: "فتح شاشة النزيل", sendDeptTaskTitle: "إرسال مهمة أو طلب بين الأقسام",
+        deptLabel: "القسم المختص", priorityLabel: "الأولوية", taskDescLabel: "الطلب / المهمة", sendTaskBtn: "إرسال إلى القسم",
+        deptTasksListTitle: "مهام وطلبات الأقسام", shiftFormTitle: "تسجيل تسليم واستلام مناوبة",
+        fromStaffLabel: "الموظف المسلّم", toStaffLabel: "الموظف المستلم", pendingReqLabel: "الطلبات العالقة",
+        saveShiftBtn: "حفظ سجل المناوبة", shiftsHistoryTitle: "سجل المناوبات السابقة",
+        complaintFormTitle: "تسجيل شكوى نزيل ومتابعة حلها", complaintDetailsLabel: "تفاصيل الشكوى",
+        saveComplaintBtn: "تسجيل الشكوى", lostFormTitle: "تسجيل المفقودات والأغراض المنسية",
+        lostItemLabel: "وصف الغرض المفقود", saveLostBtn: "حفظ في سجل المفقودات",
+        repOccupancy: "نسبة الإشغال الحالية", repDoneTasks: "المهام المنجزة", repOpenComplaints: "الشكاوى المفتوحة",
+        repDeptPerfTitle: "أداء الأقسام", repTotalTasks: "إجمالي المهام", repPendingTasks: "قيد الانتظار"
       },
       ku: {
-        dir: "rtl",
-        subtitle: "سیستەمی زیرەکی بەڕێوەبردنی هۆتێل و حجزکردن",
-        waitLogin: "چاوەڕوانی چوونەژوورەوە",
-        connected: "بە سەلامەتی پەیوەستە",
-        loggedOut: "چوونەدەرەوە ئەنجامدرا",
-        logout: "دەرچوون",
-        loginTitle: "چوونەژوورەوەی کارمەندان",
-        loginDesc: "ئیمەیڵ و وشەی نهێنی تایبەت بە هۆتێلەکەت بنووسە.",
-        emailLabel: "ئیمەیڵ",
-        passLabel: "وشەی نهێنی",
-        loginBtn: "چوونە ناو سیستەم",
-        statTotal: "کۆی ژوورەکان",
-        statAvailable: "ژووری بەردەست",
-        statOccupied: "ژووری گیراو",
-        statRevenue: "داهاتی کۆکراوە",
-        tabReception: "پێشوازی و حجزکردن",
-        tabHistory: "تۆماری حجزەکان",
-        tabRooms: "بەڕێوەبردنی ژوورەکان",
-        tabAccounts: "ژمێریاری",
-        checkinTitle: "تۆمارکردنی میوانی نوێ (Check-in)",
-        availableRoomLabel: "ژووری بەردەست",
-        chooseRoom: "ژوورێکی بەردەست هەڵبژێرە...",
-        guestNameLabel: "ناوی تەواوی میوان",
-        guestNamePh: "نموونە: ئەحمەد محەمەد",
-        idNumberLabel: "ژمارەی ناسنامە / پاسپۆرت",
-        idNumberPh: "ژمارەی کارتی نیشتمانی یان پاسپۆرت",
-        phoneLabel: "ژمارەی مۆبایل",
-        checkoutDateLabel: "بەرواری دەرچوون",
-        currencyLabel: "دراو",
-        totalAmountLabel: "کۆی گشتی بڕی پارە",
-        paidAmountLabel: "بڕی پارەی دراو",
-        notesLabel: "تێبینی حجز",
-        notesPh: "نموونە: جێگای زیادە، گەیشتنی درەنگ...",
-        confirmCheckinBtn: "پشتڕاستکردنەوەی چوونەژوورەوە",
-        activeGuestsTitle: "میوانە ئێستاکان (حجزە چالاکەکان)",
-        historyTitle: "تۆماری حجزە پێشووەکان (دەرچووەکان)",
-        searchGuestPh: "گەڕان بە ناوی میوان، ناسنامە، مۆبایل، یان ژوور...",
-        searchRoomPh: "گەڕان بە ژمارەی ژوور یان جۆر...",
-        noGuests: "هیچ میوانێک نەدۆزرایەوە.",
-        noHistory: "هیچ حجزێکی پێشوو تۆمار نەکراوە.",
-        addRoomTitle: "زیادکردنی ژووری نوێ",
-        roomNumberLabel: "ژمارەی ژوور",
-        roomNumberPh: "نموونە: 104",
-        roomTypeLabel: "جۆری ژوور",
-        roomTypePh: "نموونە: دوو نەفەری / سویت",
-        priceLabel: "نرخی شەوێک",
-        initStatusLabel: "دۆخی سەرەتایی",
-        saveRoomBtn: "پاشەکەوتکردنی ژوور",
-        allRoomsTitle: "دۆخی هەموو ژوورەکان",
-        noRooms: "هیچ ژوورێک نەدۆزرایەوە.",
-        stAvailable: "بەردەستە",
-        stOccupied: "گیراوە",
-        stCleaning: "پاککردنەوە",
-        stMaintenance: "چاککردنەوە",
-        roomWord: "ژووری",
-        typeWord: "جۆر",
-        perNight: "/ شەو",
-        deleteBtn: "سڕینەوە",
-        idWord: "ناسنامە/پاسپۆرت",
-        phoneWord: "مۆبایل",
-        inWord: "چوونەژوورەوە",
-        outWord: "دەرچوون",
-        totalWord: "کۆی گشتی",
-        paidWord: "دراو",
-        remWord: "ماوە",
-        noteWord: "تێبینی",
-        checkoutBtn: "تۆمارکردنی دەرچوون",
-        printBtn: "چاپکردنی پسوڵە",
-        accRevenue: "کۆی داهات",
-        accExpenses: "کۆی خەرجییەکان",
-        accNet: "قازانجی سافی",
-        accDue: "پارەی ماوە لای میوانان",
-        addExpTitle: "تۆمارکردنی خەرجی نوێ",
-        expTitleLabel: "وردەکاری / باس",
-        expTitlePh: "نموونە: کڕینی کەرەستەی پاککردنەوە",
-        expCatLabel: "پۆل",
-        catOps: "کارپێکردن",
-        catMaint: "چاککردنەوە",
-        catClean: "پاککردنەوە",
-        catSalary: "مووچە",
-        catGen: "گشتی",
-        expAmountLabel: "بڕی پارە",
-        expDateLabel: "بەروار",
-        saveExpBtn: "پاشەکەوتکردنی خەرجی",
-        expListTitle: "تۆماری خەرجییەکان",
-        noExpenses: "هیچ خەرجییەک تۆمار نەکراوە.",
-        dateWord: "بەروار",
-        delExpBtn: "سڕینەوەی خەرجی",
-        ledgerTitle: "لیستی حجز و پارەدانەکان",
-        thGuest: "میوان",
-        thRoom: "ژوور",
-        thStatus: "دۆخ",
-        thCurr: "دراو",
-        thTotal: "کۆی گشتی",
-        thPaid: "دراو",
-        thRem: "ماوە",
-        thReceipt: "پسوڵە",
-        guestIn: "نیشتەجێ",
-        guestOut: "دەرچوو",
-        noLedger: "هیچ حجزێک تۆمار نەکراوە.",
-        receiptHeading: "پسوڵەی حجز و مانەوە لە هۆتێل"
+        dir: "rtl", subtitle: "سیستەمی تەواوی بەڕێوەبردنی هۆتێل", waitLogin: "چاوەڕوانی چوونەژوورەوە",
+        connected: "بە سەلامەتی پەیوەستە", loggedOut: "چوونەدەرەوە ئەنجامدرا", logout: "دەرچوون",
+        loginTitle: "چوونەژوورەوەی کارمەندان", loginDesc: "ئیمەیڵ و وشەی نهێنی تایبەت بە هۆتێلەکەت بنووسە.",
+        emailLabel: "ئیمەیڵ", passLabel: "وشەی نهێنی", loginBtn: "چوونە ناو سیستەم",
+        statTotal: "کۆی ژوورەکان", statAvailable: "ژووری بەردەست", statOccupied: "ژووری گیراو", statRevenue: "داهاتی کۆکراوە",
+        tabReception: "پێشوازی", tabDepartments: "بەشەکان و QR", tabShifts: "شەفتەکان",
+        tabCare: "سکاڵا و ونبووەکان", tabHistory: "تۆماری حجزەکان", tabRooms: "ژوورەکان",
+        tabAccounts: "ژمێریاری", tabReports: "ڕاپۆرتی کارگێڕی",
+        checkinTitle: "تۆمارکردنی میوانی نوێ (Check-in)", availableRoomLabel: "ژووری بەردەست",
+        chooseRoom: "ژوورێکی بەردەست هەڵبژێرە...", guestNameLabel: "ناوی تەواوی میوان", guestNamePh: "نموونە: ئەحمەد محەمەد",
+        idNumberLabel: "ناسنامە / پاسپۆرت", idNumberPh: "ژمارەی ناسنامە یان پاسپۆرت", phoneLabel: "ژمارەی مۆبایل",
+        checkoutDateLabel: "بەرواری دەرچوون", currencyLabel: "دراو", totalAmountLabel: "کۆی گشتی",
+        paidAmountLabel: "بڕی دراو", notesLabel: "تێبینی حجز", notesPh: "تێبینی زیادە...",
+        confirmCheckinBtn: "پشتڕاستکردنەوەی چوونەژوورەوە", activeGuestsTitle: "میوانە ئێستاکان",
+        historyTitle: "تۆماری حجزە پێشووەکان", searchGuestPh: "گەڕان بە ناو، ناسنامە، مۆبایل، یان ژوور...",
+        searchRoomPh: "گەڕان بە ژمارەی ژوور یان جۆر...", noGuests: "هیچ میوانێک نییە.", noHistory: "هیچ حجزێکی پێشوو نییە.",
+        addRoomTitle: "زیادکردنی ژووری نوێ", roomNumberLabel: "ژمارەی ژوور", roomNumberPh: "نموونە: 104",
+        roomTypeLabel: "جۆری ژوور", roomTypePh: "نموونە: دوو نەفەری", priceLabel: "نرخی شەوێک",
+        initStatusLabel: "دۆخی سەرەتایی", saveRoomBtn: "پاشەکەوتکردنی ژوور", allRoomsTitle: "دۆخی هەموو ژوورەکان",
+        noRooms: "هیچ ژوورێک نییە.", stAvailable: "بەردەستە", stOccupied: "گیراوە", stCleaning: "پاککردنەوە", stMaintenance: "چاککردنەوە",
+        roomWord: "ژووری", typeWord: "جۆر", perNight: "/ شەو", deleteBtn: "سڕینەوە",
+        idWord: "ناسنامە/پاسپۆرت", phoneWord: "مۆبایل", inWord: "چوونەژوورەوە", outWord: "دەرچوون",
+        totalWord: "کۆی گشتی", paidWord: "دراو", remWord: "ماوە", noteWord: "تێبینی",
+        checkoutBtn: "دەرچوون", printBtn: "پسوڵەی ئەلیکترۆنی",
+        accRevenue: "کۆی داهات", accExpenses: "کۆی خەرجییەکان", accNet: "قازانجی سافی", accDue: "ماوە لای میوانان",
+        addExpTitle: "تۆمارکردنی خەرجی نوێ", expTitleLabel: "وردەکاری", expCatLabel: "پۆل",
+        expAmountLabel: "بڕی پارە", expDateLabel: "بەروار", saveExpBtn: "پاشەکەوتکردنی خەرجی", expListTitle: "تۆماری خەرجییەکان",
+        noExpenses: "هیچ خەرجییەک نییە.", dateWord: "بەروار", delExpBtn: "سڕینەوەی خەرجی",
+        ledgerTitle: "لیستی حجز و پسوڵەکان", thGuest: "میوان", thRoom: "ژوور", thStatus: "دۆخ",
+        thCurr: "دراو", thTotal: "کۆی گشتی", thPaid: "دراو", thRem: "ماوە", thReceipt: "پسوڵە",
+        guestIn: "نیشتەجێ", guestOut: "دەرچوو", noLedger: "هیچ حجزێک نییە.",
+        qrGeneratorTitle: "دروستکردنی QR بۆ داواکاری میوان", selectQrRoom: "ژمارەی ژوور هەڵبژێرە",
+        copyLinkBtn: "لەبەرگرتنەوەی لینک", openQrBtn: "کردنەوەی شاشەی میوان", sendDeptTaskTitle: "ناردنی داواکاری نێوان بەشەکان",
+        deptLabel: "بەشی پەیوەندیدار", priorityLabel: "گرنگی", taskDescLabel: "داواکاری / ئەرک", sendTaskBtn: "ناردن بۆ بەش",
+        deptTasksListTitle: "ئەرک و داواکاری بەشەکان", shiftFormTitle: "تۆمارکردنی ڕادەستکردنی شەفت",
+        fromStaffLabel: "کارمەندی ڕادەستکەر", toStaffLabel: "کارمەندی وەرگر", pendingReqLabel: "داواکارییە هەڵواسراوەکان",
+        saveShiftBtn: "پاشەکەوتکردنی شەفت", shiftsHistoryTitle: "تۆماری شەفتەکان",
+        complaintFormTitle: "تۆمارکردنی سکاڵای میوان", complaintDetailsLabel: "وردەکاری سکاڵا",
+        saveComplaintBtn: "تۆمارکردنی سکاڵا", lostFormTitle: "تۆمارکردنی ونبووەکان",
+        lostItemLabel: "وەسفی شتە ونبووەکە", saveLostBtn: "پاشەکەوتکردن",
+        repOccupancy: "ڕێژەی پڕبوونی ژوورەکان", repDoneTasks: "ئەرکە تەواوبووەکان", repOpenComplaints: "سکاڵا کراوەکان",
+        repDeptPerfTitle: "ئاستی بەشەکان", repTotalTasks: "کۆی ئەرکەکان", repPendingTasks: "لە چاوەڕوانیدا"
       },
       en: {
-        dir: "ltr",
-        subtitle: "Smart Hotel & Reservation Management System",
-        waitLogin: "Awaiting login",
-        connected: "Securely Connected",
-        loggedOut: "Logged out",
-        logout: "Logout",
-        loginTitle: "Staff Login",
-        loginDesc: "Enter the email and password assigned to your hotel.",
-        emailLabel: "Email Address",
-        passLabel: "Password",
-        loginBtn: "Sign In",
-        statTotal: "Total Rooms",
-        statAvailable: "Available",
-        statOccupied: "Occupied",
-        statRevenue: "Collected Revenue",
-        tabReception: "Reception & Check-in",
-        tabHistory: "Bookings History",
-        tabRooms: "Rooms",
-        tabAccounts: "Accounting",
-        checkinTitle: "New Guest Check-in",
-        availableRoomLabel: "Available Room",
-        chooseRoom: "Select available room...",
-        guestNameLabel: "Guest Full Name",
-        guestNamePh: "e.g. John Smith",
-        idNumberLabel: "ID / Passport Number",
-        idNumberPh: "National ID or Passport No.",
-        phoneLabel: "Phone Number",
-        checkoutDateLabel: "Expected Check-out",
-        currencyLabel: "Currency",
-        totalAmountLabel: "Total Amount",
-        paidAmountLabel: "Paid Amount",
-        notesLabel: "Booking Notes",
-        notesPh: "e.g. Extra bed, late arrival, companions...",
-        confirmCheckinBtn: "Confirm Check-in",
-        activeGuestsTitle: "Current Guests (Active Bookings)",
-        historyTitle: "Past Bookings History (Checked-out)",
-        searchGuestPh: "Search by guest name, ID/Passport, phone, or room...",
-        searchRoomPh: "Search by room number or type...",
-        noGuests: "No matching active guests.",
-        noHistory: "No past bookings recorded.",
-        addRoomTitle: "Add New Room",
-        roomNumberLabel: "Room Number",
-        roomNumberPh: "e.g. 104",
-        roomTypeLabel: "Room Type",
-        roomTypePh: "e.g. Double / Suite",
-        priceLabel: "Price per Night",
-        initStatusLabel: "Initial Status",
-        saveRoomBtn: "Save Room",
-        allRoomsTitle: "All Rooms Status",
-        noRooms: "No matching rooms.",
-        stAvailable: "Available",
-        stOccupied: "Occupied",
-        stCleaning: "Cleaning",
-        stMaintenance: "Maintenance",
-        roomWord: "Room",
-        typeWord: "Type",
-        perNight: "/ night",
-        deleteBtn: "Delete",
-        idWord: "ID/Passport",
-        phoneWord: "Phone",
-        inWord: "Check-in",
-        outWord: "Check-out",
-        totalWord: "Total",
-        paidWord: "Paid",
-        remWord: "Balance",
-        noteWord: "Note",
-        checkoutBtn: "Check-out",
-        printBtn: "Print Receipt",
-        accRevenue: "Total Revenue",
-        accExpenses: "Total Expenses",
-        accNet: "Net Profit",
-        accDue: "Guest Balance Due",
-        addExpTitle: "Record New Expense",
-        expTitleLabel: "Description",
-        expTitlePh: "e.g. Cleaning supplies",
-        expCatLabel: "Category",
-        catOps: "Operations",
-        catMaint: "Maintenance",
-        catClean: "Cleaning",
-        catSalary: "Salaries",
-        catGen: "General",
-        expAmountLabel: "Amount",
-        expDateLabel: "Date",
-        saveExpBtn: "Save Expense",
-        expListTitle: "Expenses Log",
-        noExpenses: "No expenses recorded yet.",
-        dateWord: "Date",
-        delExpBtn: "Delete Expense",
-        ledgerTitle: "Bookings & Payments Ledger",
-        thGuest: "Guest",
-        thRoom: "Room",
-        thStatus: "Status",
-        thCurr: "Currency",
-        thTotal: "Total",
-        thPaid: "Paid",
-        thRem: "Balance",
-        thReceipt: "Receipt",
-        guestIn: "Checked-in",
-        guestOut: "Checked-out",
-        noLedger: "No bookings recorded.",
-        receiptHeading: "Hotel Reservation & Stay Receipt"
+        dir: "ltr", subtitle: "All-in-One Hotel Management System", waitLogin: "Awaiting login",
+        connected: "Securely Connected", loggedOut: "Logged out", logout: "Logout",
+        loginTitle: "Staff Login", loginDesc: "Enter your hotel staff email and password.",
+        emailLabel: "Email", passLabel: "Password", loginBtn: "Sign In",
+        statTotal: "Total Rooms", statAvailable: "Available", statOccupied: "Occupied", statRevenue: "Revenue",
+        tabReception: "Reception", tabDepartments: "Depts & QR", tabShifts: "Shifts",
+        tabCare: "Care & Lost", tabHistory: "History", tabRooms: "Rooms",
+        tabAccounts: "Accounting", tabReports: "Reports",
+        checkinTitle: "New Guest Check-in", availableRoomLabel: "Available Room",
+        chooseRoom: "Select room...", guestNameLabel: "Guest Name", guestNamePh: "e.g. John Smith",
+        idNumberLabel: "ID / Passport", idNumberPh: "ID or Passport No.", phoneLabel: "Phone",
+        checkoutDateLabel: "Check-out Date", currencyLabel: "Currency", totalAmountLabel: "Total Amount",
+        paidAmountLabel: "Paid Amount", notesLabel: "Notes", notesPh: "Extra notes...",
+        confirmCheckinBtn: "Confirm Check-in", activeGuestsTitle: "Active Guests",
+        historyTitle: "Past Bookings", searchGuestPh: "Search guest, ID, phone, or room...",
+        searchRoomPh: "Search room number or type...", noGuests: "No active guests.", noHistory: "No past bookings.",
+        addRoomTitle: "Add Room", roomNumberLabel: "Room No.", roomNumberPh: "e.g. 104",
+        roomTypeLabel: "Room Type", roomTypePh: "e.g. Double / Suite", priceLabel: "Nightly Rate",
+        initStatusLabel: "Initial Status", saveRoomBtn: "Save Room", allRoomsTitle: "All Rooms",
+        noRooms: "No matching rooms.", stAvailable: "Available", stOccupied: "Occupied", stCleaning: "Cleaning", stMaintenance: "Maintenance",
+        roomWord: "Room", typeWord: "Type", perNight: "/ night", deleteBtn: "Delete",
+        idWord: "ID/Passport", phoneWord: "Phone", inWord: "In", outWord: "Out",
+        totalWord: "Total", paidWord: "Paid", remWord: "Balance", noteWord: "Note",
+        checkoutBtn: "Check-out", printBtn: "E-Invoice",
+        accRevenue: "Total Revenue", accExpenses: "Total Expenses", accNet: "Net Profit", accDue: "Guest Balance Due",
+        addExpTitle: "Record Expense", expTitleLabel: "Description", expCatLabel: "Category",
+        expAmountLabel: "Amount", expDateLabel: "Date", saveExpBtn: "Save Expense", expListTitle: "Expenses Log",
+        noExpenses: "No expenses yet.", dateWord: "Date", delExpBtn: "Delete",
+        ledgerTitle: "Bookings & E-Invoices Ledger", thGuest: "Guest", thRoom: "Room", thStatus: "Status",
+        thCurr: "Currency", thTotal: "Total", thPaid: "Paid", thRem: "Balance", thReceipt: "Invoice",
+        guestIn: "Checked-in", guestOut: "Checked-out", noLedger: "No bookings.",
+        qrGeneratorTitle: "Room QR Code Generator", selectQrRoom: "Select Room",
+        copyLinkBtn: "Copy Guest Link", openQrBtn: "Open Guest Screen", sendDeptTaskTitle: "Send Inter-Department Task",
+        deptLabel: "Department", priorityLabel: "Priority", taskDescLabel: "Task / Request", sendTaskBtn: "Send Task",
+        deptTasksListTitle: "Department Tasks & QR Requests", shiftFormTitle: "Shift Handover",
+        fromStaffLabel: "Handing Over Staff", toStaffLabel: "Receiving Staff", pendingReqLabel: "Pending Items",
+        saveShiftBtn: "Save Shift", shiftsHistoryTitle: "Shift History",
+        complaintFormTitle: "Guest Complaint Tracker", complaintDetailsLabel: "Complaint Details",
+        saveComplaintBtn: "Log Complaint", lostFormTitle: "Lost & Found",
+        lostItemLabel: "Item Description", saveLostBtn: "Save Lost Item",
+        repOccupancy: "Occupancy Rate", repDoneTasks: "Completed Tasks", repOpenComplaints: "Open Complaints",
+        repDeptPerfTitle: "Department Performance", repTotalTasks: "Total Tasks", repPendingTasks: "Pending"
+      },
+      tr: {
+        dir: "ltr", subtitle: "Entegre Otel Yönetim Sistemi", waitLogin: "Giriş bekleniyor",
+        connected: "Güvenli Bağlantı", loggedOut: "Çıkış yapıldı", logout: "Çıkış",
+        loginTitle: "Personel Girişi", loginDesc: "Otelinize tanımlı e-posta ve şifreyi girin.",
+        emailLabel: "E-posta", passLabel: "Şifre", loginBtn: "Giriş Yap",
+        statTotal: "Toplam Oda", statAvailable: "Müsait", statOccupied: "Dolu", statRevenue: "Tahsilat",
+        tabReception: "Resepsiyon", tabDepartments: "Birimler & QR", tabShifts: "Vardiyalar",
+        tabCare: "Şikayet & Kayıp", tabHistory: "Geçmiş", tabRooms: "Odalar",
+        tabAccounts: "Muhasebe", tabReports: "Raporlar",
+        checkinTitle: "Yeni Misafir Girişi (Check-in)", availableRoomLabel: "Müsait Oda",
+        chooseRoom: "Oda seçin...", guestNameLabel: "Misafir Adı", guestNamePh: "Örn: Ahmet Yılmaz",
+        idNumberLabel: "Kimlik / Pasaport", idNumberPh: "Kimlik veya Pasaport No", phoneLabel: "Telefon",
+        checkoutDateLabel: "Çıkış Tarihi", currencyLabel: "Para Birimi", totalAmountLabel: "Toplam Tutar",
+        paidAmountLabel: "Ödenen Tutar", notesLabel: "Notlar", notesPh: "Ek notlar...",
+        confirmCheckinBtn: "Girişi Onayla", activeGuestsTitle: "Aktif Misafirler",
+        historyTitle: "Geçmiş Konaklamalar", searchGuestPh: "Misafir, kimlik, telefon veya oda ara...",
+        searchRoomPh: "Oda numarası veya tipi ara...", noGuests: "Aktif misafir yok.", noHistory: "Geçmiş kayıt yok.",
+        addRoomTitle: "Yeni Oda Ekle", roomNumberLabel: "Oda No", roomNumberPh: "Örn: 104",
+        roomTypeLabel: "Oda Tipi", roomTypePh: "Örn: Çift Kişilik / Suit", priceLabel: "Gecelik Fiyat",
+        initStatusLabel: "İlk Durum", saveRoomBtn: "Odayı Kaydet", allRoomsTitle: "Tüm Odalar",
+        noRooms: "Oda bulunamadı.", stAvailable: "Müsait", stOccupied: "Dolu", stCleaning: "Temizlik", stMaintenance: "Bakım",
+        roomWord: "Oda", typeWord: "Tip", perNight: "/ gece", deleteBtn: "Sil",
+        idWord: "Kimlik/Pasaport", phoneWord: "Telefon", inWord: "Giriş", outWord: "Çıkış",
+        totalWord: "Toplam", paidWord: "Ödenen", remWord: "Kalan", noteWord: "Not",
+        checkoutBtn: "Çıkış Yap", printBtn: "E-Fatura",
+        accRevenue: "Toplam Gelir", accExpenses: "Toplam Gider", accNet: "Net Kâr", accDue: "Misafir Bakiyesi",
+        addExpTitle: "Gider Kaydı", expTitleLabel: "Açıklama", expCatLabel: "Kategori",
+        expAmountLabel: "Tutar", expDateLabel: "Tarih", saveExpBtn: "Gideri Kaydet", expListTitle: "Gider Listesi",
+        noExpenses: "Gider yok.", dateWord: "Tarih", delExpBtn: "Sil",
+        ledgerTitle: "Rezervasyon ve E-Faturalar", thGuest: "Misafir", thRoom: "Oda", thStatus: "Durum",
+        thCurr: "Birim", thTotal: "Toplam", thPaid: "Ödenen", thRem: "Kalan", thReceipt: "Fatura",
+        guestIn: "Konaklıyor", guestOut: "Ayrıldı", noLedger: "Kayıt yok.",
+        qrGeneratorTitle: "Oda QR Kod Oluşturucu", selectQrRoom: "Oda Seçin",
+        copyLinkBtn: "Linki Kopyala", openQrBtn: "Misafir Ekranı", sendDeptTaskTitle: "Birimler Arası Görev",
+        deptLabel: "Birim", priorityLabel: "Öncelik", taskDescLabel: "Görev / Talep", sendTaskBtn: "Gönder",
+        deptTasksListTitle: "Birim Görevleri ve QR Talepleri", shiftFormTitle: "Vardiya Devir Teslim",
+        fromStaffLabel: "Devreden", toStaffLabel: "Devralan", pendingReqLabel: "Bekleyen İşler",
+        saveShiftBtn: "Vardiyayı Kaydet", shiftsHistoryTitle: "Vardiya Geçmişi",
+        complaintFormTitle: "Misafir Şikayet Takibi", complaintDetailsLabel: "Şikayet Detayı",
+        saveComplaintBtn: "Şikayeti Kaydet", lostFormTitle: "Kayıp Eşya",
+        lostItemLabel: "Eşya Tanımı", saveLostBtn: "Kaydet",
+        repOccupancy: "Doluluk Oranı", repDoneTasks: "Tamamlanan Görev", repOpenComplaints: "Açık Şikayet",
+        repDeptPerfTitle: "Birim Performansı", repTotalTasks: "Toplam Görev", repPendingTasks: "Bekleyen"
+      },
+      fa: {
+        dir: "rtl", subtitle: "سامانه جامع مدیریت هتل", waitLogin: "در انتظار ورود",
+        connected: "متصل و ایمن", loggedOut: "خارج شدید", logout: "خروج",
+        loginTitle: "ورود کارکنان", loginDesc: "ایمیل و رمز عبور هتل خود را وارد کنید.",
+        emailLabel: "ایمیل", passLabel: "رمز عبور", loginBtn: "ورود به سامانه",
+        statTotal: "کل اتاق‌ها", statAvailable: "آزاد", statOccupied: "اشغال", statRevenue: "درآمد دریافتی",
+        tabReception: "پذیرش", tabDepartments: "بخش‌ها و QR", tabShifts: "شیفت‌ها",
+        tabCare: "شکایات و اشیای گمشده", tabHistory: "سوابق", tabRooms: "اتاق‌ها",
+        tabAccounts: "حسابداری", tabReports: "گزارش مدیریت",
+        checkinTitle: "ثبت ورود مهمان جدید (Check-in)", availableRoomLabel: "اتاق آزاد",
+        chooseRoom: "اتاق را انتخاب کنید...", guestNameLabel: "نام مهمان", guestNamePh: "مثال: علی محمدی",
+        idNumberLabel: "کد ملی / پاسپورت", idNumberPh: "شماره مدرک شناسایی", phoneLabel: "شماره تماس",
+        checkoutDateLabel: "تاریخ خروج", currencyLabel: "واحد پول", totalAmountLabel: "مبلغ کل",
+        paidAmountLabel: "مبلغ پرداختی", notesLabel: "یادداشت", notesPh: "توضیحات تکمیلی...",
+        confirmCheckinBtn: "تایید ورود", activeGuestsTitle: "مهمانان مقیم",
+        historyTitle: "سوابق مهمانان خارج‌شده", searchGuestPh: "جستجو بر اساس نام، مدرک، تلفن یا اتاق...",
+        searchRoomPh: "جستجوی شماره یا نوع اتاق...", noGuests: "مهمانی یافت نشد.", noHistory: "سابقه‌ای ثبت نشده است.",
+        addRoomTitle: "افزودن اتاق جدید", roomNumberLabel: "شماره اتاق", roomNumberPh: "مثال: 104",
+        roomTypeLabel: "نوع اتاق", roomTypePh: "مثال: دو تخته / سوئیت", priceLabel: "نرخ هر شب",
+        initStatusLabel: "وضعیت اولیه", saveRoomBtn: "ذخیره اتاق", allRoomsTitle: "وضعیت اتاق‌ها",
+        noRooms: "اتاقی یافت نشد.", stAvailable: "آزاد", stOccupied: "اشغال", stCleaning: "نظافت", stMaintenance: "تعمیرات",
+        roomWord: "اتاق", typeWord: "نوع", perNight: "/ شب", deleteBtn: "حذف",
+        idWord: "مدرک شناسایی", phoneWord: "تلفن", inWord: "ورود", outWord: "خروج",
+        totalWord: "مبلغ کل", paidWord: "پرداختی", remWord: "باقیمانده", noteWord: "یادداشت",
+        checkoutBtn: "ثبت خروج", printBtn: "فاکتور الکترونیکی",
+        accRevenue: "کل درآمد", accExpenses: "کل هزینه‌ها", accNet: "سود خالص", accDue: "مطالبات مهمانان",
+        addExpTitle: "ثبت هزینه جدید", expTitleLabel: "شرح هزینه", expCatLabel: "دسته‌بندی",
+        expAmountLabel: "مبلغ", expDateLabel: "تاریخ", saveExpBtn: "ثبت هزینه", expListTitle: "لیست هزینه‌ها",
+        noExpenses: "هزینه‌ای ثبت نشده است.", dateWord: "تاریخ", delExpBtn: "حذف هزینه",
+        ledgerTitle: "دفتر رزرو و فاکتورها", thGuest: "مهمان", thRoom: "اتاق", thStatus: "وضعیت",
+        thCurr: "واحد", thTotal: "مبلغ کل", thPaid: "پرداختی", thRem: "باقیمانده", thReceipt: "فاکتور",
+        guestIn: "مقیم", guestOut: "خارج‌شده", noLedger: "رزروی ثبت نشده است.",
+        qrGeneratorTitle: "ساخت QR کد سفارش مهمان", selectQrRoom: "انتخاب اتاق",
+        copyLinkBtn: "کپی لینک مهمان", openQrBtn: "باز کردن صفحه مهمان", sendDeptTaskTitle: "ارسال درخواست بین‌بخشی",
+        deptLabel: "بخش مربوطه", priorityLabel: "اولویت", taskDescLabel: "شرح درخواست", sendTaskBtn: "ارسال درخواست",
+        deptTasksListTitle: "درخواست‌های بخش‌ها و QR", shiftFormTitle: "تحویل و تحول شیفت",
+        fromStaffLabel: "تحویل‌دهنده", toStaffLabel: "تحویل‌گیرنده", pendingReqLabel: "موارد در انتظار",
+        saveShiftBtn: "ثبت شیفت", shiftsHistoryTitle: "تاریخچه شیفت‌ها",
+        complaintFormTitle: "ثبت و پیگیری شکایت مهمان", complaintDetailsLabel: "شرح شکایت",
+        saveComplaintBtn: "ثبت شکایت", lostFormTitle: "ثبت اشیای گمشده",
+        lostItemLabel: "شرح وسیله", saveLostBtn: "ثبت در لیست",
+        repOccupancy: "درصد اشغال", repDoneTasks: "وظایف انجام‌شده", repOpenComplaints: "شکایات باز",
+        repDeptPerfTitle: "عملکرد بخش‌ها", repTotalTasks: "کل وظایف", repPendingTasks: "در انتظار"
       }
     };
 
@@ -794,6 +971,10 @@
     let allRooms = [];
     let allBookings = [];
     let allExpenses = [];
+    let allTasks = [];
+    let allShifts = [];
+    let allComplaints = [];
+    let allLost = [];
 
     function t(key) {
       return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
@@ -805,8 +986,9 @@
       document.documentElement.lang = lang;
       document.documentElement.dir = t("dir");
 
-      ["ar", "ku", "en"].forEach(l => {
-        document.getElementById("lang-" + l).classList.toggle("active", l === lang);
+      ["ar", "ku", "en", "tr", "fa"].forEach(l => {
+        const btn = document.getElementById("lang-" + l);
+        if (btn) btn.classList.toggle("active", l === lang);
       });
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -816,21 +998,67 @@
         el.placeholder = t(el.getAttribute("data-i18n-ph"));
       });
 
-      if (!activeHotelId) {
+      if (activeHotelId) {
+        document.getElementById("status").textContent = t("connected");
+        renderAllViews();
+      } else {
         document.getElementById("hotel-subtitle").textContent = t("subtitle");
         document.getElementById("status").textContent = t("waitLogin");
-      } else {
-        document.getElementById("status").textContent = t("connected");
-        renderAvailableRoomOptions();
-        renderBookings();
-        renderHistory();
-        renderRooms();
-        renderExpenses(allExpenses);
-        renderLedger(allBookings);
       }
     }
 
     document.getElementById("exp_date").value = new Date().toISOString().slice(0, 10);
+
+    // دعم وضع طلبات النزيل عبر QR Code: ?qr=1&hotel=HOTEL_ID&room=101
+    function checkQrGuestMode() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("qr") === "1" && params.get("hotel")) {
+        document.getElementById("main-topbar").classList.add("hidden");
+        document.getElementById("alerts-bar").classList.add("hidden");
+        document.getElementById("auth-screen").classList.add("hidden");
+        document.getElementById("app-screen").classList.add("hidden");
+        document.getElementById("qr-guest-screen").classList.remove("hidden");
+        const room = params.get("room") || "-";
+        document.getElementById("qr-room-badge").textContent = t("roomWord") + " " + room;
+        return true;
+      }
+      return false;
+    }
+
+    async function submitGuestQrRequest() {
+      const params = new URLSearchParams(window.location.search);
+      const hotelId = params.get("hotel");
+      const roomNumber = params.get("room") || "-";
+      const dept = document.getElementById("qr_dept").value;
+      const title = document.getElementById("qr_title").value.trim();
+      const msgEl = document.getElementById("qr-msg");
+
+      if (!title) {
+        msgEl.className = "err-text";
+        msgEl.textContent = "يرجى كتابة تفاصيل الطلب.";
+        return;
+      }
+
+      const { error } = await db.from("department_tasks").insert([{
+        hotel_id: hotelId,
+        room_number: roomNumber,
+        department: dept,
+        title: title,
+        priority: "عاجل",
+        status: "pending",
+        source: "qr_guest"
+      }]);
+
+      if (error) {
+        msgEl.className = "err-text";
+        msgEl.textContent = "تعذر إرسال الطلب: " + error.message;
+        return;
+      }
+
+      document.getElementById("qr_title").value = "";
+      msgEl.className = "ok-text";
+      msgEl.textContent = "تم إرسال طلبك بنجاح إلى قسم " + dept + ".";
+    }
 
     async function signInUser() {
       const email = document.getElementById("login_email").value.trim();
@@ -855,6 +1083,7 @@
       await db.auth.signOut();
       activeHotelId = null;
       document.getElementById("app-screen").classList.add("hidden");
+      document.getElementById("alerts-bar").classList.add("hidden");
       document.getElementById("btn-logout").classList.add("hidden");
       document.getElementById("auth-screen").classList.remove("hidden");
       document.getElementById("hotel-subtitle").textContent = t("subtitle");
@@ -862,6 +1091,8 @@
     }
 
     async function initSession() {
+      if (checkQrGuestMode()) return;
+
       const { data: { user } } = await db.auth.getUser();
       const authScreen = document.getElementById("auth-screen");
       const appScreen = document.getElementById("app-screen");
@@ -870,6 +1101,7 @@
       if (!user) {
         authScreen.classList.remove("hidden");
         appScreen.classList.add("hidden");
+        document.getElementById("alerts-bar").classList.add("hidden");
         logoutBtn.classList.add("hidden");
         document.getElementById("status").textContent = t("waitLogin");
         return;
@@ -896,13 +1128,14 @@
 
       authScreen.classList.add("hidden");
       appScreen.classList.remove("hidden");
+      document.getElementById("alerts-bar").classList.remove("hidden");
       logoutBtn.classList.remove("hidden");
       document.getElementById("hotel-subtitle").textContent = activeHotelName + " • " + user.email;
       loadDashboard();
     }
 
     function switchTab(tab) {
-      ["reception", "history", "rooms", "accounts"].forEach(name => {
+      ["reception", "departments", "shifts", "care", "history", "rooms", "accounts", "reports"].forEach(name => {
         document.getElementById("view-" + name).classList.toggle("hidden", tab !== name);
         document.getElementById("tab-" + name).classList.toggle("active", tab === name);
       });
@@ -930,16 +1163,20 @@
       const statusEl = document.getElementById("status");
       const dotEl = document.getElementById("status-dot");
 
-      const [roomsRes, bookingsRes, expensesRes] = await Promise.all([
+      const [roomsRes, bookingsRes, expensesRes, tasksRes, shiftsRes, complaintsRes, lostRes] = await Promise.all([
         db.from("rooms").select("*").eq("hotel_id", activeHotelId).order("room_number", { ascending: true }),
         db.from("bookings").select("*").eq("hotel_id", activeHotelId).order("created_at", { ascending: false }),
-        db.from("expenses").select("*").eq("hotel_id", activeHotelId).order("expense_date", { ascending: false })
+        db.from("expenses").select("*").eq("hotel_id", activeHotelId).order("expense_date", { ascending: false }),
+        db.from("department_tasks").select("*").eq("hotel_id", activeHotelId).order("created_at", { ascending: false }),
+        db.from("shift_handovers").select("*").eq("hotel_id", activeHotelId).order("created_at", { ascending: false }),
+        db.from("complaints").select("*").eq("hotel_id", activeHotelId).order("created_at", { ascending: false }),
+        db.from("lost_found").select("*").eq("hotel_id", activeHotelId).order("created_at", { ascending: false })
       ]);
 
-      if (roomsRes.error || bookingsRes.error || expensesRes.error) {
+      const firstErr = roomsRes.error || bookingsRes.error || expensesRes.error || tasksRes.error || shiftsRes.error || complaintsRes.error || lostRes.error;
+      if (firstErr) {
         dotEl.style.background = "#ef4444";
-        const msg = roomsRes.error?.message || bookingsRes.error?.message || expensesRes.error?.message;
-        statusEl.textContent = "Error: " + msg;
+        statusEl.textContent = "Error: " + firstErr.message;
         return;
       }
 
@@ -949,7 +1186,16 @@
       allRooms = roomsRes.data || [];
       allBookings = bookingsRes.data || [];
       allExpenses = expensesRes.data || [];
+      allTasks = tasksRes.data || [];
+      allShifts = shiftsRes.data || [];
+      allComplaints = complaintsRes.data || [];
+      allLost = lostRes.data || [];
 
+      renderAllViews();
+    }
+
+    function renderAllViews() {
+      const occupiedCount = allRooms.filter(r => r.status === "occupied").length;
       const totalRevenue = allBookings.reduce((sum, b) => sum + Number(b.paid_amount || 0), 0);
       const totalExpenses = allExpenses.reduce((sum, e) => sum + Number(e.amount || 0), 0);
       const netProfit = totalRevenue - totalExpenses;
@@ -960,7 +1206,7 @@
 
       document.getElementById("stat-total").textContent = allRooms.length;
       document.getElementById("stat-available").textContent = allRooms.filter(r => r.status === "available").length;
-      document.getElementById("stat-occupied").textContent = allRooms.filter(r => r.status === "occupied").length;
+      document.getElementById("stat-occupied").textContent = occupiedCount;
       document.getElementById("stat-revenue").textContent = totalRevenue.toLocaleString();
 
       document.getElementById("acc-revenue").textContent = totalRevenue.toLocaleString();
@@ -968,12 +1214,41 @@
       document.getElementById("acc-net").textContent = netProfit.toLocaleString();
       document.getElementById("acc-due").textContent = totalDue.toLocaleString();
 
+      renderAlerts();
       renderAvailableRoomOptions();
       renderBookings();
       renderHistory();
       renderRooms();
       renderExpenses(allExpenses);
       renderLedger(allBookings);
+      renderQrRoomOptions();
+      renderTasks();
+      renderShifts();
+      renderComplaints();
+      renderLost();
+      renderReports(occupiedCount, netProfit);
+    }
+
+    function renderAlerts() {
+      const today = new Date().toISOString().slice(0, 10);
+      const dueCheckoutToday = allBookings.filter(b => b.booking_status === "checked_in" && b.check_out === today);
+      const pendingTasks = allTasks.filter(item => item.status !== "done");
+      const qrPending = pendingTasks.filter(item => item.source === "qr_guest");
+
+      const chips = [];
+      if (dueCheckoutToday.length > 0) {
+        chips.push(`<span class="alert-chip urgent">مغادرات اليوم: ${dueCheckoutToday.length}</span>`);
+      }
+      if (pendingTasks.length > 0) {
+        chips.push(`<span class="alert-chip">طلبات قيد المتابعة: ${pendingTasks.length}</span>`);
+      }
+      if (qrPending.length > 0) {
+        chips.push(`<span class="alert-chip urgent">طلبات QR جديدة: ${qrPending.length}</span>`);
+      }
+      if (chips.length === 0) {
+        chips.push(`<span class="badge available">لا توجد تنبيهات عاجلة</span>`);
+      }
+      document.getElementById("alerts-list").innerHTML = chips.join("");
     }
 
     function renderAvailableRoomOptions() {
@@ -1027,44 +1302,27 @@
     function renderBookings() {
       const container = document.getElementById("bookings-list");
       const q = document.getElementById("search-active").value;
-      const activeBookings = filterBookingsList(
-        allBookings.filter(b => b.booking_status === "checked_in"),
-        q
-      );
-      if (activeBookings.length === 0) {
-        container.innerHTML = `<div class="empty-msg">${t("noGuests")}</div>`;
-        return;
-      }
-      container.innerHTML = activeBookings.map(b => bookingCardHTML(b, false)).join("");
+      const activeBookings = filterBookingsList(allBookings.filter(b => b.booking_status === "checked_in"), q);
+      container.innerHTML = activeBookings.length ? activeBookings.map(b => bookingCardHTML(b, false)).join("") : `<div class="empty-msg">${t("noGuests")}</div>`;
     }
 
     function renderHistory() {
       const container = document.getElementById("history-list");
       const q = document.getElementById("search-history").value;
-      const pastBookings = filterBookingsList(
-        allBookings.filter(b => b.booking_status === "checked_out"),
-        q
-      );
-      if (pastBookings.length === 0) {
-        container.innerHTML = `<div class="empty-msg">${t("noHistory")}</div>`;
-        return;
-      }
-      container.innerHTML = pastBookings.map(b => bookingCardHTML(b, true)).join("");
+      const pastBookings = filterBookingsList(allBookings.filter(b => b.booking_status === "checked_out"), q);
+      container.innerHTML = pastBookings.length ? pastBookings.map(b => bookingCardHTML(b, true)).join("") : `<div class="empty-msg">${t("noHistory")}</div>`;
     }
 
     function renderRooms() {
       const container = document.getElementById("rooms-list");
       const q = (document.getElementById("search-rooms").value || "").trim().toLowerCase();
       const rooms = !q ? allRooms : allRooms.filter(r =>
-        String(r.room_number || "").toLowerCase().includes(q) ||
-        String(r.room_type || "").toLowerCase().includes(q)
+        String(r.room_number || "").toLowerCase().includes(q) || String(r.room_type || "").toLowerCase().includes(q)
       );
-
-      if (rooms.length === 0) {
+      if (!rooms.length) {
         container.innerHTML = `<div class="empty-msg">${t("noRooms")}</div>`;
         return;
       }
-
       container.innerHTML = rooms.map(r => `
         <div class="card ${r.status || "available"}">
           <div class="card-top">
@@ -1090,11 +1348,10 @@
 
     function renderExpenses(expenses) {
       const container = document.getElementById("expenses-list");
-      if (expenses.length === 0) {
+      if (!expenses.length) {
         container.innerHTML = `<div class="empty-msg">${t("noExpenses")}</div>`;
         return;
       }
-
       container.innerHTML = expenses.map(e => `
         <div class="card expense-card">
           <div class="card-top">
@@ -1112,11 +1369,10 @@
 
     function renderLedger(bookings) {
       const tbody = document.getElementById("ledger-body");
-      if (bookings.length === 0) {
+      if (!bookings.length) {
         tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);">${t("noLedger")}</td></tr>`;
         return;
       }
-
       tbody.innerHTML = bookings.map(b => {
         const room = allRooms.find(r => r.id === b.room_id);
         const curr = b.currency || "IQD";
@@ -1139,6 +1395,152 @@
       }).join("");
     }
 
+    function getQrGuestUrl(roomNumber) {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?qr=1&hotel=${encodeURIComponent(activeHotelId)}&room=${encodeURIComponent(roomNumber)}`;
+    }
+
+    function renderQrRoomOptions() {
+      const select = document.getElementById("qr_room_select");
+      const rooms = allRooms.length ? allRooms : [{ room_number: "101" }];
+      const prev = select.value;
+      select.innerHTML = rooms.map(r => `<option value="${r.room_number}">${t("roomWord")} ${r.room_number}</option>`).join("");
+      if (prev) select.value = prev;
+      updateQrPreview();
+    }
+
+    function updateQrPreview() {
+      const roomNum = document.getElementById("qr_room_select").value || "101";
+      const url = getQrGuestUrl(roomNum);
+      document.getElementById("qr-link-preview").textContent = url;
+      document.getElementById("qr-img").src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(url)}`;
+    }
+
+    function copyQrLink() {
+      const url = document.getElementById("qr-link-preview").textContent;
+      navigator.clipboard?.writeText(url);
+      alert("تم نسخ الرابط: " + url);
+    }
+
+    function openQrGuestPreview() {
+      const url = document.getElementById("qr-link-preview").textContent;
+      window.open(url, "_blank");
+    }
+
+    function renderTasks() {
+      const container = document.getElementById("tasks-list");
+      if (!allTasks.length) {
+        container.innerHTML = `<div class="empty-msg">لا توجد مهام أو طلبات حالياً.</div>`;
+        return;
+      }
+      container.innerHTML = allTasks.map(item => `
+        <div class="card task-card">
+          <div class="card-top">
+            <span class="room-num">${item.department}</span>
+            <span class="badge ${item.source === "qr_guest" ? "blue" : "purple"}">${item.source === "qr_guest" ? "QR نزيل" : "داخلي"}</span>
+          </div>
+          <div class="meta">
+            <div><strong>${item.title}</strong></div>
+            <div>${t("roomWord")}: <strong>${item.room_number || "-"}</strong> | ${item.priority || ""}</div>
+          </div>
+          <div class="actions">
+            <select onchange="updateTaskStatus('${item.id}', this.value)">
+              <option value="pending" ${item.status === "pending" ? "selected" : ""}>قيد الانتظار</option>
+              <option value="in_progress" ${item.status === "in_progress" ? "selected" : ""}>قيد التنفيذ</option>
+              <option value="done" ${item.status === "done" ? "selected" : ""}>مكتمل</option>
+            </select>
+            <button class="btn btn-del" onclick="deleteTask('${item.id}')">${t("deleteBtn")}</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderShifts() {
+      const container = document.getElementById("shifts-list");
+      if (!allShifts.length) {
+        container.innerHTML = `<div class="empty-msg">لا توجد مناوبات مسجلة.</div>`;
+        return;
+      }
+      container.innerHTML = allShifts.map(s => `
+        <div class="card booking-card">
+          <div class="card-top">
+            <span class="room-num">${s.from_staff} ← ${s.to_staff}</span>
+            <span class="badge blue">مناوبة</span>
+          </div>
+          <div class="meta">
+            <div>IQD: <strong>${Number(s.cash_iqd || 0).toLocaleString()}</strong> | USD: <strong>${Number(s.cash_usd || 0).toLocaleString()}</strong></div>
+            ${s.pending_requests ? `<div>عالقة: ${s.pending_requests}</div>` : ""}
+            ${s.notes ? `<div class="note-box">${s.notes}</div>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderComplaints() {
+      const container = document.getElementById("complaints-list");
+      if (!allComplaints.length) {
+        container.innerHTML = `<div class="empty-msg">لا توجد شكاوى مسجلة.</div>`;
+        return;
+      }
+      container.innerHTML = allComplaints.map(c => `
+        <div class="card expense-card">
+          <div class="card-top">
+            <span class="room-num">${c.guest_name} (${t("roomWord")} ${c.room_number || "-"})</span>
+            <span class="badge ${c.status === "resolved" ? "available" : "occupied"}">${c.status === "resolved" ? "تم الحل" : "مفتوحة"}</span>
+          </div>
+          <div class="meta">
+            <div>${t("deptLabel")}: <strong>${c.department}</strong></div>
+            <div class="note-box">${c.details}</div>
+          </div>
+          ${c.status !== "resolved" ? `<button class="btn btn-green" onclick="resolveComplaint('${c.id}')">تأكيد حل الشكوى</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderLost() {
+      const container = document.getElementById("lost-list");
+      if (!allLost.length) {
+        container.innerHTML = `<div class="empty-msg">لا توجد مفقودات مسجلة.</div>`;
+        return;
+      }
+      container.innerHTML = allLost.map(l => `
+        <div class="card cleaning">
+          <div class="card-top">
+            <span class="room-num">${l.item_name}</span>
+            <span class="badge ${l.status === "returned" ? "available" : "cleaning"}">${l.status === "returned" ? "تم التسليم" : "محفوظ"}</span>
+          </div>
+          <div class="meta">
+            <div>${t("roomWord")}: <strong>${l.room_number || "-"}</strong> | ${l.guest_name || "-"}</div>
+            <div>${t("phoneWord")}: <strong>${l.guest_phone || "-"}</strong></div>
+          </div>
+          ${l.status !== "returned" ? `<button class="btn btn-primary" onclick="markLostReturned('${l.id}')">تأكيد تسليم الغرض</button>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderReports(occupiedCount, netProfit) {
+      const occRate = allRooms.length ? Math.round((occupiedCount / allRooms.length) * 100) : 0;
+      document.getElementById("rep-occupancy").textContent = occRate + "%";
+      document.getElementById("rep-net").textContent = netProfit.toLocaleString();
+      document.getElementById("rep-done-tasks").textContent = allTasks.filter(item => item.status === "done").length;
+      document.getElementById("rep-open-complaints").textContent = allComplaints.filter(item => item.status !== "resolved").length;
+
+      const depts = ["الاستقبال", "المطعم", "الصيانة", "التدبير المنزلي", "المحاسبة"];
+      document.getElementById("dept-perf-body").innerHTML = depts.map(d => {
+        const list = allTasks.filter(item => item.department === d);
+        const pending = list.filter(item => item.status === "pending").length;
+        const done = list.filter(item => item.status === "done").length;
+        return `
+          <tr>
+            <td><strong>${d}</strong></td>
+            <td>${list.length}</td>
+            <td>${pending}</td>
+            <td style="color:var(--green);font-weight:700;">${done}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
     function printReceipt(bookingId) {
       const b = allBookings.find(item => item.id === bookingId);
       if (!b) return;
@@ -1147,22 +1549,24 @@
       const total = Number(b.total_amount || 0);
       const paid = Number(b.paid_amount || 0);
       const rem = total - paid;
-      const win = window.open("", "_blank", "width=720,height=820");
-      if (!win) return alert("يرجى السماح بالنوافذ المنبثقة لطباعة الفاتورة.");
+      const qrVerifyUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(activeHotelName + " | " + b.id + " | " + total + " " + curr)}`;
+      const win = window.open("", "_blank", "width=740,height=840");
+      if (!win) return alert("يرجى السماح بالنوافذ المنبثقة لطباعة الفاتورة الإلكترونية.");
 
       win.document.write(`
         <!DOCTYPE html>
         <html lang="${currentLang}" dir="${t("dir")}">
         <head>
           <meta charset="UTF-8" />
-          <title>${t("receiptHeading")} — ${b.guest_name}</title>
+          <title>${t("printBtn")} — ${b.guest_name}</title>
           <style>
-            body { font-family: Tahoma, Arial, sans-serif; padding: 28px; color: #0f172a; }
-            .box { max-width: 620px; margin: 0 auto; border: 2px solid #0f172a; border-radius: 14px; padding: 24px; }
-            .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 18px; }
+            body { font-family: Tahoma, Arial, sans-serif; padding: 26px; color: #0f172a; }
+            .box { max-width: 640px; margin: 0 auto; border: 2px solid #0f172a; border-radius: 14px; padding: 24px; }
+            .head { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 14px; margin-bottom: 16px; }
             .head h1 { margin: 0; font-size: 22px; }
-            .row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed #cbd5e1; font-size: 15px; }
-            .tot { background: #f8fafc; padding: 14px; border-radius: 10px; margin-top: 16px; }
+            .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #cbd5e1; font-size: 14px; }
+            .tot { background: #f8fafc; padding: 14px; border-radius: 10px; margin-top: 14px; }
+            .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
             @media print { .no-print { display: none; } }
           </style>
         </head>
@@ -1171,7 +1575,7 @@
             <div class="head">
               <div>
                 <h1>${activeHotelName}</h1>
-                <div>${t("receiptHeading")}</div>
+                <div>${t("printBtn")} • E-Invoice</div>
               </div>
               <div>#${String(b.id).slice(0, 8).toUpperCase()}</div>
             </div>
@@ -1187,8 +1591,12 @@
               <div class="row"><span>${t("paidWord")}:</span><strong>${paid.toLocaleString()} ${curr}</strong></div>
               <div class="row" style="border:none;"><span>${t("remWord")}:</span><strong>${rem.toLocaleString()} ${curr}</strong></div>
             </div>
-            <div style="margin-top:20px; text-align:center;" class="no-print">
-              <button onclick="window.print()" style="padding:10px 24px; font-size:15px; font-weight:bold; cursor:pointer;">${t("printBtn")}</button>
+            <div class="foot">
+              <small>Verified Electronic Invoice • Rx-hotel</small>
+              <img src="${qrVerifyUrl}" width="84" height="84" alt="QR" />
+            </div>
+            <div style="margin-top:16px; text-align:center;" class="no-print">
+              <button onclick="window.print()" style="padding:10px 24px; font-size:14px; font-weight:bold; cursor:pointer;">${t("printBtn")}</button>
             </div>
           </div>
           <script>window.onload = function() { window.print(); };<\/script>
@@ -1213,30 +1621,15 @@
 
       const todayStr = new Date().toISOString().slice(0, 10);
       const { error: bookErr } = await db.from("bookings").insert([{
-        hotel_id: activeHotelId,
-        room_id,
-        guest_name,
-        id_number,
-        guest_phone,
-        check_in: todayStr,
-        check_out,
-        currency,
-        total_amount,
-        paid_amount,
-        notes,
-        booking_status: "checked_in"
+        hotel_id: activeHotelId, room_id, guest_name, id_number, guest_phone,
+        check_in: todayStr, check_out, currency, total_amount, paid_amount, notes, booking_status: "checked_in"
       }]);
-
       if (bookErr) return alert(bookErr.message);
 
       await db.from("rooms").update({ status: "occupied" }).eq("id", room_id);
-      document.getElementById("guest_name").value = "";
-      document.getElementById("id_number").value = "";
-      document.getElementById("guest_phone").value = "";
-      document.getElementById("check_out").value = "";
-      document.getElementById("total_amount").value = "";
-      document.getElementById("paid_amount").value = "";
-      document.getElementById("booking_notes").value = "";
+      ["guest_name", "id_number", "guest_phone", "check_out", "total_amount", "paid_amount", "booking_notes"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
       loadDashboard();
     }
 
@@ -1253,13 +1646,9 @@
       const room_type = document.getElementById("room_type").value.trim() || "Standard";
       const price_per_night = Number(document.getElementById("price").value);
       const status = document.getElementById("status_select").value;
-
       if (!room_number || !price_per_night) return alert("يرجى إدخال رقم الغرفة والسعر.");
 
-      const { error } = await db.from("rooms").insert([
-        { hotel_id: activeHotelId, room_number, room_type, price_per_night, status }
-      ]);
-
+      const { error } = await db.from("rooms").insert([{ hotel_id: activeHotelId, room_number, room_type, price_per_night, status }]);
       if (error) return alert(error.message);
       document.getElementById("room_number").value = "";
       document.getElementById("room_type").value = "";
@@ -1285,13 +1674,9 @@
       const category = document.getElementById("exp_category").value;
       const amount = Number(document.getElementById("exp_amount").value);
       const expense_date = document.getElementById("exp_date").value || new Date().toISOString().slice(0, 10);
-
       if (!title || !amount) return alert("يرجى إدخال البيان والمبلغ.");
 
-      const { error } = await db.from("expenses").insert([
-        { hotel_id: activeHotelId, title, category, amount, expense_date }
-      ]);
-
+      const { error } = await db.from("expenses").insert([{ hotel_id: activeHotelId, title, category, amount, expense_date }]);
       if (error) return alert(error.message);
       document.getElementById("exp_title").value = "";
       document.getElementById("exp_amount").value = "";
@@ -1301,6 +1686,95 @@
     async function deleteExpense(expenseId, title) {
       if (!confirm(title + " — Delete?")) return;
       const { error } = await db.from("expenses").delete().eq("id", expenseId);
+      if (error) return alert(error.message);
+      loadDashboard();
+    }
+
+    async function addDepartmentTask() {
+      const department = document.getElementById("task_dept").value;
+      const room_number = document.getElementById("task_room").value.trim();
+      const priority = document.getElementById("task_priority").value;
+      const title = document.getElementById("task_title").value.trim();
+      if (!title) return alert("يرجى إدخال وصف المهمة.");
+
+      const { error } = await db.from("department_tasks").insert([{
+        hotel_id: activeHotelId, department, room_number, priority, title, status: "pending", source: "staff"
+      }]);
+      if (error) return alert(error.message);
+      document.getElementById("task_room").value = "";
+      document.getElementById("task_title").value = "";
+      loadDashboard();
+    }
+
+    async function updateTaskStatus(taskId, status) {
+      const { error } = await db.from("department_tasks").update({ status }).eq("id", taskId);
+      if (error) return alert(error.message);
+      loadDashboard();
+    }
+
+    async function deleteTask(taskId) {
+      const { error } = await db.from("department_tasks").delete().eq("id", taskId);
+      if (error) return alert(error.message);
+      loadDashboard();
+    }
+
+    async function addShiftHandover() {
+      const from_staff = document.getElementById("shift_from").value.trim();
+      const to_staff = document.getElementById("shift_to").value.trim();
+      const cash_iqd = Number(document.getElementById("shift_iqd").value || 0);
+      const cash_usd = Number(document.getElementById("shift_usd").value || 0);
+      const pending_requests = document.getElementById("shift_pending").value.trim();
+      const notes = document.getElementById("shift_notes").value.trim();
+      if (!from_staff || !to_staff) return alert("يرجى إدخال اسم المسلّم والمستلم.");
+
+      const { error } = await db.from("shift_handovers").insert([{
+        hotel_id: activeHotelId, from_staff, to_staff, cash_iqd, cash_usd, pending_requests, notes
+      }]);
+      if (error) return alert(error.message);
+      ["shift_from", "shift_to", "shift_iqd", "shift_usd", "shift_pending", "shift_notes"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      loadDashboard();
+    }
+
+    async function addComplaint() {
+      const guest_name = document.getElementById("comp_guest").value.trim();
+      const room_number = document.getElementById("comp_room").value.trim();
+      const department = document.getElementById("comp_dept").value;
+      const details = document.getElementById("comp_details").value.trim();
+      if (!guest_name || !details) return alert("يرجى إدخال اسم النزيل وتفاصيل الشكوى.");
+
+      const { error } = await db.from("complaints").insert([{
+        hotel_id: activeHotelId, guest_name, room_number, department, details, status: "open"
+      }]);
+      if (error) return alert(error.message);
+      ["comp_guest", "comp_room", "comp_details"].forEach(id => { document.getElementById(id).value = ""; });
+      loadDashboard();
+    }
+
+    async function resolveComplaint(id) {
+      const { error } = await db.from("complaints").update({ status: "resolved" }).eq("id", id);
+      if (error) return alert(error.message);
+      loadDashboard();
+    }
+
+    async function addLostItem() {
+      const item_name = document.getElementById("lost_item").value.trim();
+      const room_number = document.getElementById("lost_room").value.trim();
+      const guest_name = document.getElementById("lost_guest").value.trim();
+      const guest_phone = document.getElementById("lost_phone").value.trim();
+      if (!item_name) return alert("يرجى إدخال وصف الغرض المفقود.");
+
+      const { error } = await db.from("lost_found").insert([{
+        hotel_id: activeHotelId, item_name, room_number, guest_name, guest_phone, status: "stored"
+      }]);
+      if (error) return alert(error.message);
+      ["lost_item", "lost_room", "lost_guest", "lost_phone"].forEach(id => { document.getElementById(id).value = ""; });
+      loadDashboard();
+    }
+
+    async function markLostReturned(id) {
+      const { error } = await db.from("lost_found").update({ status: "returned" }).eq("id", id);
       if (error) return alert(error.message);
       loadDashboard();
     }
