@@ -219,7 +219,6 @@
     </div>
   </header>
 
-  <!-- شاشة تسجيل الدخول -->
   <div id="auth-screen" class="login-wrap">
     <h3 class="panel-title" style="margin-bottom:6px;">تسجيل دخول الموظفين</h3>
     <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">أدخل البريد الإلكتروني وكلمة المرور المخصصة لفندقك.</p>
@@ -235,7 +234,6 @@
     <div id="auth-error" class="err-text"></div>
   </div>
 
-  <!-- لوحة التحكم -->
   <div id="app-screen" class="container hidden">
     <div class="stats">
       <div class="stat-box">
@@ -262,7 +260,6 @@
       <button class="tab-btn" id="tab-accounts" onclick="switchTab('accounts')">الحسابات</button>
     </div>
 
-    <!-- الاستقبال والحجوزات -->
     <div id="view-reception">
       <div class="panel">
         <h3 class="panel-title">تسجيل دخول نزيل جديد (Check-in)</h3>
@@ -301,7 +298,6 @@
       <div id="bookings-list" class="grid"></div>
     </div>
 
-    <!-- إدارة الغرف -->
     <div id="view-rooms" class="hidden">
       <div class="panel">
         <h3 class="panel-title">إضافة غرفة جديدة</h3>
@@ -335,7 +331,6 @@
       <div id="rooms-list" class="grid"></div>
     </div>
 
-    <!-- الحسابات -->
     <div id="view-accounts" class="hidden">
       <div class="stats">
         <div class="stat-box gold">
@@ -686,11 +681,13 @@
 
       if (!room_id || !guest_name) return alert("يرجى اختيار غرفة متاحة وإدخال اسم النزيل.");
 
+      const todayStr = new Date().toISOString().slice(0, 10);
       const { error: bookErr } = await db.from("bookings").insert([{
         hotel_id: activeHotelId,
         room_id,
         guest_name,
         guest_phone,
+        check_in: todayStr,
         check_out,
         total_amount,
         paid_amount,
